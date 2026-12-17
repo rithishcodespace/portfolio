@@ -1,9 +1,12 @@
 import React, { useEffect, useRef } from 'react';
 import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { trackingApi } from './services/api';
 import ParticleBackground from './components/ParticleBackground';
+import Preloader from './components/Preloader';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -24,6 +27,8 @@ import AdminLogin from './components/admin/AdminLogin';
 import AdminMessages from './components/admin/AdminMessages';
 import ProtectedRoute from './components/admin/ProtectedRoute';
 
+gsap.registerPlugin(ScrollTrigger);
+
 const PageViewTracker = () => {
   const location = useLocation();
 
@@ -36,6 +41,9 @@ const PageViewTracker = () => {
 
 const PublicPortfolio = () => {
   const lenisRef = useRef(null);
+  const footerRef = useRef(null);
+  const footerTopRef = useRef(null);
+  const footerBottomRef = useRef(null);
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
@@ -50,15 +58,52 @@ const PublicPortfolio = () => {
     });
     lenisRef.current = lenis;
 
-    let rafId;
-    const raf = (time) => {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    };
-    rafId = requestAnimationFrame(raf);
+    // Sync Lenis with GSAP ScrollTrigger via GSAP ticker
+    lenis.on('scroll', ScrollTrigger.update);
+    const updateTicker = (time) => lenis.raf(time * 1000);
+    gsap.ticker.add(updateTicker);
+    gsap.ticker.lagSmoothing(0);
+
+    // GSAP ScrollTrigger Footer Parallax Choreography
+    const ctx = gsap.context(() => {
+      if (footerRef.current && footerTopRef.current && footerBottomRef.current) {
+        gsap.fromTo(
+          footerTopRef.current,
+          { x: -60, opacity: 0.35 },
+          {
+            x: 0,
+            opacity: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: footerRef.current,
+              start: 'top 90%',
+              end: 'center center',
+              scrub: 0.8,
+            },
+          }
+        );
+
+        gsap.fromTo(
+          footerBottomRef.current,
+          { x: 60, opacity: 0.35 },
+          {
+            x: 0,
+            opacity: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: footerRef.current,
+              start: 'top 85%',
+              end: 'bottom 95%',
+              scrub: 0.8,
+            },
+          }
+        );
+      }
+    });
 
     return () => {
-      cancelAnimationFrame(rafId);
+      ctx.revert();
+      gsap.ticker.remove(updateTicker);
       lenis.destroy();
       lenisRef.current = null;
     };
@@ -66,6 +111,9 @@ const PublicPortfolio = () => {
 
   return (
     <div className="relative min-h-screen bg-[#070e10] text-slate-200 overflow-x-clip selection:bg-[#00ff9d] selection:text-black font-mono">
+      {/* GSAP Preloader Entry Curtain */}
+      <Preloader />
+
       {/* Lenis.dev-style fixed ambient radial green glow */}
       <div
         className="pointer-events-none fixed inset-0 z-0"
@@ -99,15 +147,24 @@ const PublicPortfolio = () => {
         <Contact />
       </main>
 
-      {/* Lenis.dev Full-Viewport Editorial Footer */}
-      <footer className="relative z-10 min-h-[75vh] border-t border-[#00ff9d]/15 px-4 sm:px-8 lg:px-12 py-16 flex flex-col justify-between max-w-[1440px] mx-auto">
-        <div className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] leading-[0.88] self-start">
+      {/* Lenis.dev Full-Viewport Editorial Footer with GSAP Scrubbed Motion */}
+      <footer
+        ref={footerRef}
+        className="relative z-10 min-h-[75vh] border-t border-[#00ff9d]/15 px-4 sm:px-8 lg:px-12 py-16 flex flex-col justify-between max-w-[1440px] mx-auto overflow-hidden"
+      >
+        <div
+          ref={footerTopRef}
+          className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] leading-[0.88] self-start will-change-transform"
+        >
           RITHISH IS
           <br />
           <span className="text-[#00ff9d]">OPEN TO BUILD</span>
         </div>
 
-        <div className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] leading-[0.88] self-end text-end my-8">
+        <div
+          ref={footerBottomRef}
+          className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] leading-[0.88] self-end text-end my-8 will-change-transform"
+        >
           SCALABLE BACKENDS
           <br />
           <span className="text-[#00e5ff]">&amp; AI SYSTEMS</span>

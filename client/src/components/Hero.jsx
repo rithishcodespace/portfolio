@@ -1,6 +1,9 @@
 import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { portfolioData } from '../data/portfolioData';
+
+gsap.registerPlugin(ScrollTrigger);
 import { Zap, Terminal, FileText } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import RequestResumeModal from './RequestResumeModal';
@@ -101,6 +104,21 @@ const Hero = ({ lenisRef }) => {
           '-=0.45'
         )
         .to(scrollHintRef.current, { opacity: 1, y: 0, duration: 0.6 }, '-=0.4');
+
+      // Scrubbed GSAP ScrollTrigger parallax on portrait when scrolling past Hero
+      if (portraitRef.current && heroRef.current) {
+        gsap.to(portraitRef.current, {
+          y: 65,
+          opacity: 0.25,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        });
+      }
     }, heroRef);
 
     return () => ctx.revert();
