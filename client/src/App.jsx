@@ -1,4 +1,5 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
+import Lenis from 'lenis';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { trackingApi } from './services/api';
@@ -9,10 +10,13 @@ import About from './components/About';
 import Skills from './components/Skills';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
+import ScrollZoomInterlude from './components/ScrollZoomInterlude';
 import Certifications from './components/Certifications';
 import Achievements from './components/Achievements';
 import Education from './components/Education';
 import Contact from './components/Contact';
+import LenisButton from './components/LenisButton';
+import { Mail } from 'lucide-react';
 import AdminLogin from './components/admin/AdminLogin';
 import AdminMessages from './components/admin/AdminMessages';
 import ProtectedRoute from './components/admin/ProtectedRoute';
@@ -28,77 +32,99 @@ const PageViewTracker = () => {
 };
 
 const PublicPortfolio = () => {
+  const lenisRef = useRef(null);
+
   useEffect(() => {
-    // Ensure user always starts at ~/ on initial load or refresh
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
-    if (window.location.hash) {
-      window.history.replaceState(null, '', window.location.pathname);
-    }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 
-    const handleBeforeUnload = () => {
-      window.scrollTo(0, 0);
-    };
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+    lenisRef.current = lenis;
 
-    window.addEventListener('beforeunload', handleBeforeUnload);
-    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
+    let rafId;
+    const raf = (time) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
   }, []);
 
   return (
     <div className="relative min-h-screen bg-[#070e10] text-slate-200 overflow-x-clip selection:bg-[#00ff9d] selection:text-black font-mono">
+      {/* Lenis.dev-style fixed ambient radial green glow */}
+      <div
+        className="pointer-events-none fixed inset-0 z-0"
+        style={{
+          background:
+            'radial-gradient(110vw 70vh at 50% 100%, rgba(0, 255, 157, 0.12), rgba(0, 229, 255, 0.04) 45%, transparent 75%)',
+        }}
+      />
+
       {/* Animated Live Dot Particle Background */}
       <ParticleBackground />
 
-      {/* Navigation Header */}
-      <Navbar />
+      {/* Lenis.dev Frosted Header + Scroll Progress Bar */}
+      <Navbar lenisRef={lenisRef} />
 
       {/* Main Content Sections */}
-      <main className="relative z-10 space-y-8 sm:space-y-16 pb-24">
-        {/* 1. Hero Section: ./init_session.sh */}
-        <Hero />
-
-        {/* 2. About Section: cat /profile/summary.md */}
+      <main className="relative z-10">
+        <Hero lenisRef={lenisRef} />
         <About />
-
-        {/* 3. Skills Section: ls -la /tech_stack/ */}
-        <Skills />
-
-        {/* 4. Experience Section: journalctl --unit=work-experience */}
-        <Experience />
-
-        {/* 5. Projects Section: docker ps --filter status=running */}
         <Projects />
-
-        {/* 6. Certifications Section: ls -la /certifications/ */}
+        <ScrollZoomInterlude />
+        <Skills />
+        <Experience />
         <Certifications />
-
-        {/* 7. Achievements Section: cat /var/log/achievements.log */}
         <Achievements />
-
-        {/* 8. Education Section: cat /etc/education.conf */}
         <Education />
-
-        {/* 9. Contact Section: ssh rithish@contact-server */}
         <Contact />
       </main>
 
-      {/* Terminal Footer */}
-      <footer className="relative z-10 border-t border-[#00ff9d]/15 py-8 text-center text-sm text-slate-300 font-mono bg-[#070e10]">
-        <div className="max-w-6xl mx-auto px-4 flex flex-col items-center gap-3">
-          <p className="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-slate-300 text-center">
-            <span>© 2025 Rithish S</span>
-            <span className="text-[#00ff9d] font-bold">|</span>
-            <span className="text-[#00ff9d]">
+      {/* Lenis.dev Full-Viewport Editorial Footer */}
+      <footer className="relative z-10 min-h-[75vh] border-t border-[#00ff9d]/15 px-4 sm:px-8 lg:px-12 py-16 flex flex-col justify-between max-w-[1440px] mx-auto">
+        <div className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] leading-[0.88] self-start">
+          RITHISH IS
+          <br />
+          <span className="text-[#00ff9d]">OPEN TO BUILD</span>
+        </div>
+
+        <div className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] leading-[0.88] self-end text-end my-8">
+          SCALABLE BACKENDS
+          <br />
+          <span className="text-[#00e5ff]">&amp; AI SYSTEMS</span>
+        </div>
+
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pt-6 border-t border-slate-800/70">
+          <LenisButton
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              const el = document.getElementById('contact');
+              if (el && lenisRef.current) lenisRef.current.scrollTo(el, { duration: 1.2 });
+            }}
+            icon={<Mail className="w-4 h-4" />}
+            label="GET IN TOUCH"
+            variant="primary"
+          />
+
+          <div className="font-mono text-xs text-slate-400 text-left sm:text-right space-y-1">
+            <p className="text-[#00ff9d]">
               $ systemctl status portfolio --all-systems-optimal
-            </span>
-          </p>
-          <p className="text-xs text-slate-400 flex flex-wrap justify-center gap-2">
-            <span>Java</span> • <span>Spring Boot</span> • <span>Microservices</span> •{' '}
-            <span>Docker</span> • <span>Kubernetes</span> • <span>AWS</span> •{' '}
-            <span>Kafka</span> • <span>Distributed Systems</span>
-          </p>
+            </p>
+            <p>© 2026 Rithish S • Built with Lenis Smooth Scroll</p>
+          </div>
         </div>
       </footer>
     </div>
@@ -111,13 +137,8 @@ function App() {
       <BrowserRouter>
         <PageViewTracker />
         <Routes>
-          {/* Public Portfolio Route */}
           <Route path="/" element={<PublicPortfolio />} />
-
-          {/* Admin Login Route */}
           <Route path="/admin" element={<AdminLogin />} />
-
-          {/* Protected Admin Messages Route */}
           <Route
             path="/admin/messages"
             element={
@@ -126,8 +147,6 @@ function App() {
               </ProtectedRoute>
             }
           />
-
-          {/* Fallback to Home */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>

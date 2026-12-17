@@ -1,40 +1,21 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { portfolioData } from '../data/portfolioData';
-import { Menu, X } from 'lucide-react';
 
-const Navbar = () => {
+const Navbar = ({ lenisRef }) => {
   const [activeSection, setActiveSection] = useState('home');
-  const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Ensure page always starts at ~/ on initial load or refresh
-  useEffect(() => {
-    if ('scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual';
-    }
-
-    if (window.location.hash) {
-      window.history.replaceState(null, '', window.location.pathname);
-    }
-
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    setActiveSection('home');
-
-    const handleBeforeUnload = () => {
-      window.scrollTo(0, 0);
-    };
-
-    window.addEventListener('beforeunload', handleBeforeUnload);
-    return () => window.removeEventListener('beforeunload', handleBeforeUnload);
-  }, []);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY;
-      setScrolled(scrollY > 20);
-
-      // If at or near top of the page, always lock to ~/
       if (scrollY < 120) {
         setActiveSection('home');
         return;
@@ -61,122 +42,160 @@ const Navbar = () => {
     setMobileMenuOpen(false);
 
     if (id === 'home') {
-      window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
-      if (window.location.hash) {
-        window.history.replaceState(null, '', window.location.pathname);
+      if (lenisRef?.current) {
+        lenisRef.current.scrollTo(0, { duration: 1.2 });
+      } else {
+        window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
       }
       return;
     }
 
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      if (lenisRef?.current) {
+        lenisRef.current.scrollTo(element, { duration: 1.2 });
+      } else {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
     }
   };
 
+  const links = portfolioData.header.navLinks.filter((l) => l.id !== 'home');
+  const leftLinks = links.slice(0, 4);
+  const rightLinks = links.slice(4);
+
   return (
-    <motion.header
-      initial={{ y: -28, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed top-3 sm:top-4 left-0 right-0 z-50 flex justify-center px-3 sm:px-4 pointer-events-none"
-    >
-      <nav
-        className={`pointer-events-auto w-full max-w-5xl bg-[#091316]/95 backdrop-blur-md border transition-all duration-300 rounded-2xl md:rounded-full px-4 sm:px-5 lg:px-6 py-1.5 sm:py-2 flex flex-col md:flex-row md:items-center justify-between shadow-xl shadow-black/70 ${
-          scrolled
-            ? 'border-[#00ff9d]/35 shadow-[0_4px_24px_rgba(0,0,0,0.8)] shadow-[#00ff9d]/5'
-            : 'border-[#00ff9d]/20'
-        }`}
-      >
-        {/* Header bar row: Logo + Mobile Toggle */}
-        <div className="flex items-center justify-between w-full md:w-auto">
-          {/* Terminal Shell Prompt Logo */}
-          <a
-            href="#home"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('home');
-            }}
-            className="group flex items-center gap-1.5 font-mono font-bold text-sm sm:text-base text-slate-100 hover:text-[#00ff9d] transition-colors shrink-0 mr-3 lg:mr-4 select-none cursor-pointer"
-          >
-            <span className="text-[#00ff9d] font-black text-base sm:text-lg transition-transform duration-200 group-hover:translate-x-0.5">&gt;</span>
-            <span className="text-[#00e5ff] tracking-tight transition-colors duration-200 group-hover:text-[#00ff9d]">{portfolioData.header.logo}</span>
-          </a>
+    <>
+      {/* Lenis.dev-style top scroll progress bar */}
+      <motion.div
+        style={{ scaleX }}
+        className="fixed top-0 left-0 right-0 z-[100] h-[3px] origin-left bg-[#00ff9d] shadow-[0_0_12px_rgba(0,255,157,0.8)] pointer-events-none"
+      />
 
-          {/* Mobile Menu Toggle Button */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden text-slate-300 hover:text-[#00ff9d] p-1.5 rounded-lg border border-[#00ff9d]/20 bg-[#071317] transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
-            aria-label="Toggle Navigation Menu"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5 text-[#00ff9d]" /> : <Menu className="w-5 h-5" />}
-          </button>
+      {/* Frosted mask backdrop matching lenis.dev header */}
+      <div
+        className="pointer-events-none fixed inset-x-0 top-0 z-40 h-20 bg-[#070e10]/65 backdrop-blur-md"
+        style={{
+          maskImage: 'linear-gradient(to bottom, #000 55%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, #000 55%, transparent 100%)',
+        }}
+      />
+
+      {/* 12-col Editorial Header */}
+      <header className="fixed top-0 left-0 right-0 z-50 h-20 px-4 sm:px-8 lg:px-12 flex items-center">
+        <div className="mx-auto w-full max-w-[1440px] grid grid-cols-6 lg:grid-cols-12 items-center gap-4">
+          {/* Left Navigation Links (Desktop) */}
+          <nav className="hidden lg:flex lg:col-span-5 items-center gap-6">
+            {leftLinks.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <button
+                  key={link.id}
+                  type="button"
+                  onClick={() => handleNavClick(link.id)}
+                  className={`text-xs uppercase tracking-widest transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer select-none ${
+                    isActive
+                      ? 'text-[#00ff9d] font-bold opacity-100'
+                      : 'text-slate-300 opacity-70 hover:opacity-100 hover:text-[#00ff9d]'
+                  }`}
+                >
+                  {link.label}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Centered Brand Square Badge (lenis.dev centerpiece) */}
+          <div className="col-span-3 lg:col-span-2 flex lg:justify-center">
+            <a
+              href="#home"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick('home');
+              }}
+              aria-label="Home"
+              className="group flex h-10 w-10 items-center justify-center rounded-md bg-[#00ff9d] text-[#070e10] font-bold text-sm tracking-tighter shadow-[0_0_20px_rgba(0,255,157,0.35)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-105 cursor-pointer"
+            >
+              <span className="group-hover:hidden">R/</span>
+              <span className="hidden group-hover:inline">&gt;_</span>
+            </a>
+          </div>
+
+          {/* Right Navigation Links (Desktop) */}
+          <nav className="hidden lg:flex lg:col-span-5 items-center justify-end gap-6">
+            {rightLinks.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <button
+                  key={link.id}
+                  type="button"
+                  onClick={() => handleNavClick(link.id)}
+                  className={`text-xs uppercase tracking-widest transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer select-none ${
+                    isActive
+                      ? 'text-[#00ff9d] font-bold opacity-100'
+                      : 'text-slate-300 opacity-70 hover:opacity-100 hover:text-[#00ff9d]'
+                  }`}
+                >
+                  {link.label}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Mobile 2-Bar Minimal Toggle */}
+          <div className="col-span-3 flex justify-end lg:hidden">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
+              className="relative flex h-11 w-11 flex-col items-end justify-center cursor-pointer"
+            >
+              <div className="relative h-2.5 w-6 flex flex-col justify-between">
+                <span
+                  className={`block h-0.5 w-6 bg-[#00ff9d] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    mobileMenuOpen ? 'translate-y-1 rotate-45' : ''
+                  }`}
+                />
+                <span
+                  className={`block h-0.5 w-6 bg-[#00ff9d] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    mobileMenuOpen ? '-translate-y-1 -rotate-45' : ''
+                  }`}
+                />
+              </div>
+            </button>
+          </div>
         </div>
+      </header>
 
-        {/* Desktop Nav Links */}
-        <div className="hidden md:flex items-center gap-1 lg:gap-1.5">
-          {portfolioData.header.navLinks.map((link) => {
-            const isActive = activeSection === link.id;
-            return (
+      {/* Full-Screen Mobile Overlay (lenis.dev style) */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-40 flex lg:hidden flex-col items-center justify-center gap-6 bg-[#070e10]/95 backdrop-blur-xl"
+          >
+            {portfolioData.header.navLinks.map((link) => (
               <button
                 key={link.id}
+                type="button"
                 onClick={() => handleNavClick(link.id)}
-                className={`relative inline-flex items-center justify-center font-mono text-xs px-2.5 lg:px-3 py-1 rounded-full border border-transparent transition-colors duration-200 whitespace-nowrap cursor-pointer select-none ${
-                  isActive
-                    ? 'text-[#00ff9d] font-semibold'
-                    : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/40'
+                className={`font-display text-4xl tracking-tight transition-colors cursor-pointer ${
+                  activeSection === link.id
+                    ? 'text-[#00ff9d]'
+                    : 'text-slate-200 hover:text-[#00ff9d]'
                 }`}
               >
-                {/* Sliding Spring Active Pill */}
-                {isActive && (
-                  <motion.span
-                    layoutId="navbar-active-pill"
-                    className="absolute inset-0 rounded-full bg-[#00ff9d]/12 border border-[#00ff9d]/40 shadow-[0_0_12px_rgba(0,255,157,0.2)]"
-                    transition={{
-                      type: 'spring',
-                      stiffness: 380,
-                      damping: 30,
-                    }}
-                  />
-                )}
-                <span className="relative z-10">{link.label}</span>
+                {link.label}
               </button>
-            );
-          })}
-        </div>
-
-        {/* Mobile Nav Links Tray */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0, y: -6 }}
-              animate={{ opacity: 1, height: 'auto', y: 0 }}
-              exit={{ opacity: 0, height: 0, y: -6 }}
-              transition={{ duration: 0.22, ease: 'easeOut' }}
-              className="md:hidden overflow-hidden pt-3 mt-2 border-t border-slate-800/80 flex flex-wrap gap-1.5"
-            >
-              {portfolioData.header.navLinks.map((link) => {
-                const isActive = activeSection === link.id;
-                return (
-                  <button
-                    key={link.id}
-                    onClick={() => handleNavClick(link.id)}
-                    className={`inline-flex items-center justify-center font-mono text-xs px-3.5 py-2 rounded-full border transition-all duration-200 cursor-pointer active:scale-95 ${
-                      isActive
-                        ? 'text-[#00ff9d] font-semibold bg-[#00ff9d]/15 border-[#00ff9d]/35 shadow-[0_0_10px_rgba(0,255,157,0.15)]'
-                        : 'text-slate-300 bg-[#071113] border-slate-800 hover:text-white hover:bg-slate-800'
-                    }`}
-                  >
-                    {link.label}
-                  </button>
-                );
-              })}
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </nav>
-    </motion.header>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
 
