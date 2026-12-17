@@ -602,6 +602,7 @@ Try asking:
               disabled={isLoading}
               spellCheck={false}
               autoComplete="off"
+              autoFocus
               placeholder={input ? '' : 'Ask anything about Rithish...'}
               className={`w-full bg-transparent font-mono text-xs sm:text-[13px] focus:outline-none border-none p-0 m-0 caret-transparent ${palette.commandClass} ${palette.isBright ? 'placeholder:text-black/45' : 'placeholder:text-slate-600'}`}
             />
@@ -622,9 +623,8 @@ Try asking:
           <span className="w-1.5 h-1.5 rounded-full bg-[#00ff9d] inline-block animate-pulse" />
           <span>bash</span>
         </span>
-        <span className="text-[10px] sm:text-[11px] text-slate-500 truncate">
-          <span className="hidden sm:inline">ENTER: submit &bull; &uarr;&darr;: history &bull; </span>
-          <span>&apos;help&apos; for commands</span>
+        <span className="text-[10px] sm:text-[11px] text-slate-500">
+          ENTER: submit &bull; &uarr;&darr;: history &bull; &apos;help&apos; for commands
         </span>
       </div>
     </div>
