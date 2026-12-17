@@ -176,7 +176,7 @@ const Hero = ({ lenisRef }) => {
           </div>
 
           {/* Giant Editorial Display Name (lenis.dev Anton display scale) */}
-          <h1 className="font-display inline-flex max-w-full flex-nowrap items-center whitespace-nowrap text-5xl sm:text-7xl md:text-8xl lg:text-7xl xl:text-[6.2rem] tracking-tight">
+          <h1 className="font-display inline-flex max-w-full flex-nowrap items-center whitespace-nowrap text-4xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-[5.75rem] tracking-normal">
             <span
               ref={tagOpenRef}
               className="mr-1 inline-block shrink-0 text-white opacity-95"

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { portfolioData } from '../data/portfolioData';
+import { RithishLogo } from './Icons';
 
 const Navbar = ({ lenisRef }) => {
   const [activeSection, setActiveSection] = useState('home');
@@ -105,19 +106,23 @@ const Navbar = ({ lenisRef }) => {
             })}
           </nav>
 
-          {/* Centered Brand Square Badge (lenis.dev centerpiece) */}
-          <div className="col-span-3 lg:col-span-2 flex lg:justify-center">
+          {/* Centered Brand Square Badge + Wordmark */}
+          <div className="col-span-4 lg:col-span-2 flex lg:justify-center">
             <a
               href="#home"
               onClick={(e) => {
                 e.preventDefault();
                 handleNavClick('home');
               }}
-              aria-label="Home"
-              className="group flex h-10 w-10 items-center justify-center rounded-md bg-[#00ff9d] text-[#070e10] font-bold text-sm tracking-tighter shadow-[0_0_20px_rgba(0,255,157,0.35)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-105 cursor-pointer"
+              aria-label="Rithish.dev Home"
+              className="group flex items-center gap-2.5 cursor-pointer select-none"
             >
-              <span className="group-hover:hidden">R/</span>
-              <span className="hidden group-hover:inline">&gt;_</span>
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#00ff9d] text-[#070e10] shadow-[0_0_20px_rgba(0,255,157,0.35)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105">
+                <RithishLogo className="w-5 h-5" />
+              </span>
+              <span className="font-mono text-sm font-bold tracking-tight text-slate-100 group-hover:text-[#00ff9d] transition-colors">
+                {portfolioData.header.logo}
+              </span>
             </a>
           </div>
 
@@ -143,7 +148,7 @@ const Navbar = ({ lenisRef }) => {
           </nav>
 
           {/* Mobile 2-Bar Minimal Toggle */}
-          <div className="col-span-3 flex justify-end lg:hidden">
+          <div className="col-span-2 flex justify-end lg:hidden">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

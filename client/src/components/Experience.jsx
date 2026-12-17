@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { portfolioData } from '../data/portfolioData';
+import { Briefcase } from 'lucide-react';
 
 const Experience = () => {
   const { headingCommand, role, company, period, bullets } =
@@ -21,8 +22,15 @@ const Experience = () => {
           <h2 className="font-display text-5xl sm:text-6xl xl:text-7xl text-slate-100 leading-[0.9]">
             WORK <span className="text-[#00ff9d]">EXPERIENCE</span>
           </h2>
-          <div className="pt-4 border-t border-[#00ff9d]/20 space-y-1">
-            <h3 className="font-display text-3xl text-[#00ff9d]">{role}</h3>
+          <div className="pt-4 border-t border-[#00ff9d]/20 space-y-1.5">
+            <div className="flex items-center gap-2.5">
+              <div className="p-2 rounded-lg bg-[#0c1618] border border-[#00ff9d]/30">
+                <Briefcase className="w-5 h-5 text-[#00ff9d]" />
+              </div>
+              <h3 className="font-mono text-2xl sm:text-3xl font-extrabold text-[#00ff9d]">
+                {role}
+              </h3>
+            </div>
             <p className="font-mono text-sm sm:text-base text-slate-200">{company}</p>
             <span className="inline-block mt-2 rounded border border-[#00ff9d]/30 bg-[#00ff9d]/10 px-3 py-1 font-mono text-xs font-bold text-[#00ff9d]">
               {period}

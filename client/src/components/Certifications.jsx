@@ -1,7 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { portfolioData } from '../data/portfolioData';
-import { ZoomIn, X, Calendar } from 'lucide-react';
+import { ZoomIn, X, Calendar, Cloud, Code, Terminal, Layers, Award } from 'lucide-react';
+
+const renderCertIcon = (iconName) => {
+  switch (iconName) {
+    case 'cloud':
+      return <Cloud className="w-4 h-4 text-[#00e5ff]" />;
+    case 'code':
+      return <Code className="w-4 h-4 text-[#00ff9d]" />;
+    case 'terminal':
+      return <Terminal className="w-4 h-4 text-[#00ff9d]" />;
+    case 'layers':
+      return <Layers className="w-4 h-4 text-purple-400" />;
+    default:
+      return <Award className="w-4 h-4 text-[#00ff9d]" />;
+  }
+};
 
 const Certifications = () => {
   const { headingCommand, list } = portfolioData.certifications;
@@ -51,9 +66,14 @@ const Certifications = () => {
             <div>
               {/* Badge & Issuer */}
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#00e5ff] truncate">
-                  {item.issuer}
-                </span>
+                <div className="flex items-center gap-2 min-w-0">
+                  <div className="p-1.5 rounded-md bg-[#071113] border border-slate-800 shrink-0">
+                    {renderCertIcon(item.icon)}
+                  </div>
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#00e5ff] truncate">
+                    {item.issuer}
+                  </span>
+                </div>
                 <span className="rounded border border-[#00ff9d]/30 bg-[#00ff9d]/10 px-2 py-0.5 font-mono text-[9px] font-bold text-[#00ff9d] shrink-0">
                   {item.badge}
                 </span>
@@ -83,10 +103,10 @@ const Certifications = () => {
               </div>
 
               {/* Title & Description */}
-              <h3 className="font-display text-2xl text-slate-100 group-hover:text-[#00ff9d] transition-colors mb-2 leading-tight">
+              <h3 className="font-mono text-base sm:text-lg font-extrabold text-slate-100 group-hover:text-[#00ff9d] transition-colors mb-2 leading-snug">
                 {item.title}
               </h3>
-              <p className="font-mono text-xs text-slate-300 leading-relaxed line-clamp-3 mb-4">
+              <p className="font-mono text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-3 mb-4">
                 {item.description}
               </p>
             </div>

@@ -16,6 +16,7 @@ import Achievements from './components/Achievements';
 import Education from './components/Education';
 import Contact from './components/Contact';
 import LenisButton from './components/LenisButton';
+import { RithishLogo } from './components/Icons';
 import { Mail } from 'lucide-react';
 import AdminLogin from './components/admin/AdminLogin';
 import AdminMessages from './components/admin/AdminMessages';
@@ -106,18 +107,26 @@ const PublicPortfolio = () => {
           <span className="text-[#00e5ff]">&amp; AI SYSTEMS</span>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pt-6 border-t border-slate-800/70">
-          <LenisButton
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              const el = document.getElementById('contact');
-              if (el && lenisRef.current) lenisRef.current.scrollTo(el, { duration: 1.2 });
-            }}
-            icon={<Mail className="w-4 h-4" />}
-            label="GET IN TOUCH"
-            variant="primary"
-          />
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pt-6 border-t border-slate-800/70">
+          <div className="flex items-center gap-4 flex-wrap">
+            <LenisButton
+              href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                const el = document.getElementById('contact');
+                if (el && lenisRef.current) lenisRef.current.scrollTo(el, { duration: 1.2 });
+              }}
+              icon={<Mail className="w-4 h-4" />}
+              label="GET IN TOUCH"
+              variant="primary"
+            />
+            <div className="flex items-center gap-2 text-slate-300 font-mono text-xs font-bold">
+              <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#00ff9d] text-[#070e10]">
+                <RithishLogo className="w-4 h-4" />
+              </span>
+              <span>Rithish.dev</span>
+            </div>
+          </div>
 
           <div className="font-mono text-xs text-slate-400 text-left sm:text-right space-y-1">
             <p className="text-[#00ff9d]">

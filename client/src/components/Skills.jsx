@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { portfolioData } from '../data/portfolioData';
 import SkillInspectionModal from './SkillInspectionModal';
 import {
@@ -52,12 +52,11 @@ const CascadeSkillCard = ({ cat, idx, total, scrollYProgress, onSelect }) => {
   const end = Math.min(1, idx * step + step * 0.65);
 
   const opacity = useTransform(scrollYProgress, [start, end], [0, 1]);
-  const y = useTransform(scrollYProgress, [start, end], [140, 0]);
+  const y = useTransform(scrollYProgress, [start, end], [120, 0]);
   const scale = useTransform(scrollYProgress, [start, end], [0.92, 1]);
 
-  // Diagonal step positioning across desktop viewport
-  const topPercent = 8 + (idx / Math.max(1, total - 1)) * 44;
-  const leftPercent = 3 + (idx / Math.max(1, total - 1)) * 56;
+  const topPercent = 10 + (idx / Math.max(1, total - 1)) * 38;
+  const leftPercent = 3 + (idx / Math.max(1, total - 1)) * 64;
 
   return (
     <motion.div
@@ -70,10 +69,10 @@ const CascadeSkillCard = ({ cat, idx, total, scrollYProgress, onSelect }) => {
         zIndex: idx + 10,
       }}
       onClick={() => onSelect(cat)}
-      className={`absolute w-[310px] xl:w-[340px] aspect-square rounded-2xl p-6 flex flex-col justify-between backdrop-blur-md cursor-pointer group transition-colors duration-300 select-none ${
+      className={`absolute w-[270px] xl:w-[300px] aspect-square rounded-2xl p-5 flex flex-col justify-between backdrop-blur-md cursor-pointer group transition-all duration-300 hover:!z-50 hover:scale-[1.03] select-none ${
         cat.isHighlighted
-          ? 'bg-[#0e1a1d]/90 border border-[#00ff9d] shadow-[0_0_30px_rgba(0,255,157,0.22)]'
-          : 'bg-[#0c1618]/88 border border-[#00ff9d]/25 hover:border-[#00ff9d] shadow-2xl'
+          ? 'bg-[#0e1a1d]/92 border border-[#00ff9d] shadow-[0_0_30px_rgba(0,255,157,0.25)]'
+          : 'bg-[#0c1618]/90 border border-[#00ff9d]/25 hover:border-[#00ff9d] shadow-2xl'
       }`}
     >
       <div className="flex items-start justify-between">
@@ -94,7 +93,7 @@ const CascadeSkillCard = ({ cat, idx, total, scrollYProgress, onSelect }) => {
         <span className="font-mono text-[10px] text-[#00e5ff] uppercase tracking-widest block mb-1">
           {cat.fileName}
         </span>
-        <h3 className="font-display text-2xl xl:text-3xl text-slate-100 mb-2">
+        <h3 className="font-mono text-base xl:text-lg font-extrabold text-slate-100 group-hover:text-[#00ff9d] transition-colors mb-1.5">
           {cat.title}
         </h3>
         <p className="font-mono text-xs text-slate-300 leading-relaxed line-clamp-3">
@@ -115,22 +114,28 @@ const Skills = () => {
     offset: ['start start', 'end end'],
   });
 
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
+
   return (
     <section id="skills" className="relative z-10 py-16 sm:py-24">
       {/* Desktop: Lenis.dev Section 5 Sticky Diagonal Card Cascade */}
-      <div ref={cascadeRef} className="hidden lg:block relative h-[420vh]">
+      <div ref={cascadeRef} className="hidden lg:block relative h-[360vh]">
         <div className="sticky top-0 h-screen w-full max-w-[1440px] mx-auto overflow-hidden px-12 pt-24">
           {/* Pinned Top-Right Editorial Heading */}
           <aside className="absolute top-24 right-12 text-right z-0 pointer-events-none">
             <span className="font-mono text-xs uppercase tracking-widest text-[#00ff9d] block mb-2">
               $ {headingCommand}
             </span>
-            <h2 className="font-display text-6xl xl:text-7xl text-slate-100 leading-[0.9]">
+            <h2 className="font-display text-6xl xl:text-7xl text-slate-100">
               STACK THAT
               <br />
               <span className="text-[#00ff9d]">DELIVERS</span>
             </h2>
-            <p className="font-mono text-xs text-slate-400 mt-3 max-w-xs ml-auto">
+            <p className="font-mono text-xs sm:text-sm text-slate-400 mt-3 max-w-xs ml-auto leading-relaxed">
               Scroll to cascade through {categories.length} engineering domains. Click any card to inspect live architecture.
             </p>
           </aside>
@@ -143,7 +148,7 @@ const Skills = () => {
                 cat={cat}
                 idx={idx}
                 total={categories.length}
-                scrollYProgress={scrollYProgress}
+                scrollYProgress={smoothProgress}
                 onSelect={setActiveSkill}
               />
             ))}
@@ -157,7 +162,7 @@ const Skills = () => {
           <span className="font-mono text-xs uppercase tracking-widest text-[#00ff9d] block mb-2">
             $ {headingCommand}
           </span>
-          <h2 className="font-display text-5xl sm:text-6xl text-slate-100 leading-[0.9]">
+          <h2 className="font-display text-5xl sm:text-6xl text-slate-100">
             STACK THAT <span className="text-[#00ff9d]">DELIVERS</span>
           </h2>
         </div>
@@ -182,10 +187,10 @@ const Skills = () => {
                 </div>
               </div>
               <div>
-                <h3 className="font-display text-2xl text-slate-100 mb-1.5">
+                <h3 className="font-mono text-base sm:text-lg font-extrabold text-slate-100 mb-1.5">
                   {cat.title}
                 </h3>
-                <p className="font-mono text-xs text-slate-300 leading-relaxed">
+                <p className="font-mono text-xs sm:text-sm text-slate-300 leading-relaxed">
                   {cat.items}
                 </p>
               </div>

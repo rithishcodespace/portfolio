@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { portfolioData } from '../data/portfolioData';
+import { Award, GraduationCap, Briefcase } from 'lucide-react';
 
 const Education = () => {
   const { headingCommand, school, college, career } = portfolioData.education;
@@ -68,15 +69,26 @@ const Education = () => {
                 <span className="font-display text-5xl text-[#00ff9d] leading-none">
                   {node.index}
                 </span>
-                <span className="rounded border border-[#00ff9d]/30 bg-[#00ff9d]/10 px-2.5 py-1 font-mono text-[10px] font-bold text-[#00ff9d]">
-                  ● {node.status}
-                </span>
+                <div className="flex items-center gap-2">
+                  <div className="p-2 rounded-lg bg-[#071113] border border-slate-800">
+                    {idx === 0 ? (
+                      <Award className="w-4 h-4 text-emerald-400" />
+                    ) : idx === 1 ? (
+                      <GraduationCap className="w-4 h-4 text-[#00ff9d]" />
+                    ) : (
+                      <Briefcase className="w-4 h-4 text-[#00e5ff]" />
+                    )}
+                  </div>
+                  <span className="rounded border border-[#00ff9d]/30 bg-[#00ff9d]/10 px-2.5 py-1 font-mono text-[10px] font-bold text-[#00ff9d]">
+                    ● {node.status}
+                  </span>
+                </div>
               </div>
 
               <span className="font-mono text-[11px] text-[#00e5ff] uppercase tracking-wider block mb-2">
                 {node.tag}
               </span>
-              <h3 className="font-display text-3xl text-slate-100 leading-tight mb-2">
+              <h3 className="font-mono text-lg sm:text-xl font-extrabold text-slate-100 leading-snug mb-2">
                 {node.title}
               </h3>
               <p className="font-mono text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">

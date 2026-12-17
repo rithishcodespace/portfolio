@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 
 /**
  * Lenis.dev Section 4: Sticky Scroll-Zoom Typographic Interlude
@@ -13,10 +13,16 @@ const ScrollZoomInterlude = () => {
     offset: ['start start', 'end end'],
   });
 
-  const topTranslateY = useTransform(scrollYProgress, [0, 1], ['0%', '-60%']);
-  const centerScale = useTransform(scrollYProgress, [0, 0.55, 1], [0.45, 1.15, 2.2]);
-  const centerOpacity = useTransform(scrollYProgress, [0, 0.25, 0.85, 1], [0, 1, 1, 0.15]);
-  const barScaleX = useTransform(scrollYProgress, [0, 1], [0.05, 1]);
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
+
+  const topTranslateY = useTransform(smoothProgress, [0, 1], ['0%', '-60%']);
+  const centerScale = useTransform(smoothProgress, [0, 0.55, 1], [0.45, 1.15, 2.1]);
+  const centerOpacity = useTransform(smoothProgress, [0, 0.25, 0.85, 1], [0, 1, 1, 0.15]);
+  const barScaleX = useTransform(smoothProgress, [0, 1], [0.05, 1]);
 
   return (
     <section

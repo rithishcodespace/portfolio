@@ -34,8 +34,8 @@
 .font-display {
   font-family: var(--font-display);
   text-transform: uppercase;
-  letter-spacing: -0.02em;
-  line-height: 0.92;
+  letter-spacing: 0.01em;
+  line-height: 1.02;
 }
 
 .ease-out-expo {
