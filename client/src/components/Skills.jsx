@@ -49,53 +49,31 @@ const renderSkillIcon = (iconName) => {
   }
 };
 
-const RASTER_ARTWORK = {
-  'databases.sql': '/images/skills/databases.jpg',
-  'distributed.proto': '/images/skills/distributed.jpg',
-  'developer.tools': '/images/skills/devtools.jpg',
-};
-
 /**
- * Full-card atmospheric background artwork:
- * Uses generated 3D .jpg art where available, and matching glowing
- * dark-emerald 3D isometric SVG scenes for the remaining domains.
+ * Clean, crisp engineering vector background for each Tech Stack card
+ * (subtle architectural linework, no AI-generated raster images).
  */
 const SkillCardArtwork = ({ fileName }) => {
-  const imgSrc = RASTER_ARTWORK[fileName];
-
-  if (imgSrc) {
-    return (
-      <img
-        src={imgSrc}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-      />
-    );
-  }
-
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 300 300"
-      className="pointer-events-none absolute inset-0 h-full w-full opacity-55 group-hover:opacity-85 group-hover:scale-105 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-40 group-hover:opacity-70 group-hover:scale-105 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
       fill="none"
     >
       <defs>
         <radialGradient id={`glow-${fileName}`} cx="55%" cy="42%" r="55%">
-          <stop offset="0%" stopColor="#00ff9d" stopOpacity="0.32" />
-          <stop offset="55%" stopColor="#00e5ff" stopOpacity="0.1" />
+          <stop offset="0%" stopColor="#00ff9d" stopOpacity="0.22" />
           <stop offset="100%" stopColor="#070e10" stopOpacity="0" />
         </radialGradient>
       </defs>
       <rect width="300" height="300" fill={`url(#glow-${fileName})`} />
 
       {fileName === 'languages.sh' && (
-        <g stroke="#00ff9d" strokeWidth="2.5">
-          <path d="M115 95 L70 140 L115 185" strokeOpacity="0.9" />
-          <path d="M185 95 L230 140 L185 185" stroke="#00e5ff" strokeOpacity="0.9" />
-          <line x1="165" y1="85" x2="135" y2="195" stroke="#00ff9d" strokeOpacity="0.7" />
-          <polygon points="150,48 240,100 240,180 150,232 60,180 60,100" strokeOpacity="0.2" strokeWidth="1.5" />
+        <g stroke="#00ff9d" strokeWidth="2">
+          <path d="M115 95 L70 140 L115 185" strokeOpacity="0.85" />
+          <path d="M185 95 L230 140 L185 185" stroke="#00e5ff" strokeOpacity="0.85" />
+          <line x1="165" y1="85" x2="135" y2="195" stroke="#00ff9d" strokeOpacity="0.6" />
         </g>
       )}
 
@@ -103,9 +81,9 @@ const SkillCardArtwork = ({ fileName }) => {
         <g>
           {[85, 130, 175].map((y, i) => (
             <g key={i}>
-              <rect x="75" y={y} width="150" height="32" rx="6" fill="#071317" stroke="#00ff9d" strokeOpacity={0.8 - i * 0.15} strokeWidth="1.5" />
-              <circle cx="95" cy={y + 16} r="4" fill={i === 0 ? '#00ff9d' : '#00e5ff'} />
-              <line x1="110" y1={y + 16} x2="205" y2={y + 16} stroke="#00ff9d" strokeOpacity="0.3" strokeWidth="2" />
+              <rect x="75" y={y} width="150" height="32" rx="6" fill="#071317" stroke="#00ff9d" strokeOpacity={0.7 - i * 0.15} strokeWidth="1.5" />
+              <circle cx="95" cy={y + 16} r="3.5" fill={i === 0 ? '#00ff9d' : '#00e5ff'} />
+              <line x1="110" y1={y + 16} x2="205" y2={y + 16} stroke="#00ff9d" strokeOpacity="0.25" strokeWidth="2" />
             </g>
           ))}
         </g>
@@ -113,33 +91,60 @@ const SkillCardArtwork = ({ fileName }) => {
 
       {fileName === 'frontend.ui' && (
         <g>
-          <rect x="65" y="75" width="170" height="120" rx="10" fill="#071317" stroke="#00e5ff" strokeOpacity="0.65" strokeWidth="1.5" />
-          <rect x="85" y="95" width="130" height="80" rx="8" fill="#0c1a1e" stroke="#00ff9d" strokeOpacity="0.85" strokeWidth="1.5" />
-          <circle cx="102" cy="112" r="4" fill="#ff5f56" />
-          <circle cx="116" cy="112" r="4" fill="#ffbd2e" />
-          <circle cx="130" cy="112" r="4" fill="#27c93f" />
-          <rect x="100" y="128" width="100" height="32" rx="4" fill="#00ff9d" fillOpacity="0.14" stroke="#00ff9d" strokeOpacity="0.4" />
+          <rect x="65" y="75" width="170" height="120" rx="10" fill="#071317" stroke="#00e5ff" strokeOpacity="0.55" strokeWidth="1.5" />
+          <rect x="85" y="95" width="130" height="80" rx="8" fill="#0c1a1e" stroke="#00ff9d" strokeOpacity="0.75" strokeWidth="1.5" />
+          <rect x="100" y="128" width="100" height="32" rx="4" fill="#00ff9d" fillOpacity="0.1" stroke="#00ff9d" strokeOpacity="0.35" />
+        </g>
+      )}
+
+      {fileName === 'databases.sql' && (
+        <g stroke="#00ff9d" strokeWidth="1.5">
+          {[80, 122, 164].map((y, i) => (
+            <g key={i}>
+              <ellipse cx="150" cy={y} rx="58" ry="14" fill="#071317" strokeOpacity="0.7" />
+              <path d={`M92 ${y} V${y + 26} A58 14 0 0 0 208 ${y + 26} V${y}`} strokeOpacity="0.5" />
+            </g>
+          ))}
         </g>
       )}
 
       {fileName === 'cloud.yml' && (
         <g strokeWidth="1.5">
-          <polygon points="150,65 210,100 150,135 90,100" fill="#0a1c22" stroke="#00e5ff" />
-          <polygon points="90,100 150,135 150,195 90,160" fill="#071317" stroke="#00ff9d" strokeOpacity="0.7" />
-          <polygon points="210,100 150,135 150,195 210,160" fill="#09181d" stroke="#00ff9d" strokeOpacity="0.9" />
-          <circle cx="150" cy="100" r="6" fill="#00ff9d" />
+          <polygon points="150,65 210,100 150,135 90,100" fill="#0a1c22" stroke="#00e5ff" strokeOpacity="0.7" />
+          <polygon points="90,100 150,135 150,195 90,160" fill="#071317" stroke="#00ff9d" strokeOpacity="0.6" />
+          <polygon points="210,100 150,135 150,195 210,160" fill="#09181d" stroke="#00ff9d" strokeOpacity="0.8" />
+        </g>
+      )}
+
+      {fileName === 'distributed.proto' && (
+        <g>
+          <line x1="80" y1="135" x2="150" y2="85" stroke="#00ff9d" strokeOpacity="0.55" strokeWidth="1.5" />
+          <line x1="80" y1="135" x2="150" y2="185" stroke="#00ff9d" strokeOpacity="0.55" strokeWidth="1.5" />
+          <line x1="150" y1="85" x2="220" y2="135" stroke="#00e5ff" strokeOpacity="0.55" strokeWidth="1.5" />
+          <line x1="150" y1="185" x2="220" y2="135" stroke="#00e5ff" strokeOpacity="0.55" strokeWidth="1.5" />
+          <circle cx="80" cy="135" r="8" fill="#071317" stroke="#00ff9d" strokeWidth="2" />
+          <circle cx="150" cy="85" r="7" fill="#071317" stroke="#00e5ff" strokeWidth="2" />
+          <circle cx="150" cy="185" r="7" fill="#071317" stroke="#00e5ff" strokeWidth="2" />
+          <circle cx="220" cy="135" r="8" fill="#071317" stroke="#00ff9d" strokeWidth="2" />
+        </g>
+      )}
+
+      {fileName === 'developer.tools' && (
+        <g>
+          <line x1="60" y1="160" x2="240" y2="160" stroke="#00ff9d" strokeOpacity="0.7" strokeWidth="2" />
+          <path d="M 95 160 C 115 160, 125 105, 150 105 L 195 105 C 215 105, 220 160, 230 160" stroke="#00e5ff" strokeOpacity="0.7" strokeWidth="1.8" fill="none" />
+          <circle cx="75" cy="160" r="5" fill="#00ff9d" />
+          <circle cx="150" cy="105" r="5" fill="#00e5ff" />
+          <circle cx="195" cy="105" r="5" fill="#00e5ff" />
+          <circle cx="230" cy="160" r="5" fill="#00ff9d" />
         </g>
       )}
 
       {fileName === 'system-design.conf' && (
         <g>
-          <circle cx="150" cy="135" r="65" stroke="#00ff9d" strokeOpacity="0.25" strokeWidth="1.5" strokeDasharray="5 5" />
-          <circle cx="150" cy="135" r="40" stroke="#00e5ff" strokeOpacity="0.45" strokeWidth="1.5" />
-          <rect x="128" y="113" width="44" height="44" rx="8" fill="#071317" stroke="#00ff9d" strokeWidth="2" />
-          <circle cx="150" cy="70" r="6" fill="#00ff9d" />
-          <circle cx="215" cy="135" r="6" fill="#00e5ff" />
-          <circle cx="85" cy="135" r="6" fill="#00e5ff" />
-          <circle cx="150" cy="200" r="6" fill="#00ff9d" />
+          <circle cx="150" cy="135" r="65" stroke="#00ff9d" strokeOpacity="0.22" strokeWidth="1.5" strokeDasharray="5 5" />
+          <circle cx="150" cy="135" r="40" stroke="#00e5ff" strokeOpacity="0.4" strokeWidth="1.5" />
+          <rect x="128" y="113" width="44" height="44" rx="8" fill="#071317" stroke="#00ff9d" strokeWidth="1.8" />
         </g>
       )}
 
@@ -147,36 +152,33 @@ const SkillCardArtwork = ({ fileName }) => {
         <g>
           {[90, 135, 180].map((y1, i) =>
             [110, 160].map((y2, j) => (
-              <line key={`${i}-${j}`} x1="85" y1={y1} x2="155" y2={y2} stroke="#fb7185" strokeOpacity="0.45" strokeWidth="1.5" />
+              <line key={`${i}-${j}`} x1="85" y1={y1} x2="155" y2={y2} stroke="#00ff9d" strokeOpacity="0.35" strokeWidth="1.5" />
             ))
           )}
           {[110, 160].map((y2, i) => (
-            <line key={i} x1="155" y1={y2} x2="220" y2="135" stroke="#00ff9d" strokeOpacity="0.7" strokeWidth="2" />
+            <line key={i} x1="155" y1={y2} x2="220" y2="135" stroke="#00e5ff" strokeOpacity="0.55" strokeWidth="1.8" />
           ))}
           {[90, 135, 180].map((y, i) => (
-            <circle key={i} cx="85" cy={y} r="7" fill="#071317" stroke="#fb7185" strokeWidth="2" />
+            <circle key={i} cx="85" cy={y} r="6" fill="#071317" stroke="#00ff9d" strokeWidth="1.8" />
           ))}
           {[110, 160].map((y, i) => (
-            <circle key={i} cx="155" cy={y} r="8" fill="#071317" stroke="#00e5ff" strokeWidth="2" />
+            <circle key={i} cx="155" cy={y} r="7" fill="#071317" stroke="#00e5ff" strokeWidth="1.8" />
           ))}
-          <circle cx="220" cy="135" r="10" fill="#00ff9d" fillOpacity="0.25" stroke="#00ff9d" strokeWidth="2" />
+          <circle cx="220" cy="135" r="8" fill="#00ff9d" fillOpacity="0.2" stroke="#00ff9d" strokeWidth="1.8" />
         </g>
       )}
 
       {fileName === 'cs-fundamentals.txt' && (
         <g>
-          <line x1="150" y1="75" x2="100" y2="130" stroke="#00ff9d" strokeOpacity="0.7" strokeWidth="2" />
-          <line x1="150" y1="75" x2="200" y2="130" stroke="#00ff9d" strokeOpacity="0.7" strokeWidth="2" />
-          <line x1="100" y1="130" x2="72" y2="185" stroke="#00e5ff" strokeOpacity="0.6" strokeWidth="1.5" />
-          <line x1="100" y1="130" x2="128" y2="185" stroke="#00e5ff" strokeOpacity="0.6" strokeWidth="1.5" />
-          <line x1="200" y1="130" x2="172" y2="185" stroke="#00e5ff" strokeOpacity="0.6" strokeWidth="1.5" />
-          <line x1="200" y1="130" x2="228" y2="185" stroke="#00e5ff" strokeOpacity="0.6" strokeWidth="1.5" />
-          <circle cx="150" cy="75" r="10" fill="#071317" stroke="#00ff9d" strokeWidth="2" />
-          <circle cx="100" cy="130" r="8" fill="#071317" stroke="#00e5ff" strokeWidth="2" />
-          <circle cx="200" cy="130" r="8" fill="#071317" stroke="#00e5ff" strokeWidth="2" />
-          {[72, 128, 172, 228].map((x, i) => (
-            <circle key={i} cx={x} cy="185" r="6" fill="#00ff9d" fillOpacity="0.7" />
-          ))}
+          <line x1="150" y1="75" x2="100" y2="130" stroke="#00ff9d" strokeOpacity="0.6" strokeWidth="1.8" />
+          <line x1="150" y1="75" x2="200" y2="130" stroke="#00ff9d" strokeOpacity="0.6" strokeWidth="1.8" />
+          <line x1="100" y1="130" x2="72" y2="185" stroke="#00e5ff" strokeOpacity="0.5" strokeWidth="1.5" />
+          <line x1="100" y1="130" x2="128" y2="185" stroke="#00e5ff" strokeOpacity="0.5" strokeWidth="1.5" />
+          <line x1="200" y1="130" x2="172" y2="185" stroke="#00e5ff" strokeOpacity="0.5" strokeWidth="1.5" />
+          <line x1="200" y1="130" x2="228" y2="185" stroke="#00e5ff" strokeOpacity="0.5" strokeWidth="1.5" />
+          <circle cx="150" cy="75" r="8" fill="#071317" stroke="#00ff9d" strokeWidth="1.8" />
+          <circle cx="100" cy="130" r="7" fill="#071317" stroke="#00e5ff" strokeWidth="1.8" />
+          <circle cx="200" cy="130" r="7" fill="#071317" stroke="#00e5ff" strokeWidth="1.8" />
         </g>
       )}
     </svg>
@@ -222,7 +224,7 @@ const Skills = () => {
           </aside>
 
           <div
-            className="relative w-full h-full"
+            className="relative w-full h-full [--card:220px] xl:[--card:250px] 2xl:[--card:270px]"
             style={{ '--count': categories.length }}
           >
             {categories.map((cat, idx) => {
@@ -236,11 +238,13 @@ const Skills = () => {
                   data-cursor="INSPECT"
                   style={{
                     '--i': idx,
-                    top: 'calc(((100vh - 120px - 280px) / (var(--count) - 1)) * var(--i))',
-                    left: 'calc(((100% - 295px) / (var(--count) - 1)) * var(--i))',
+                    width: 'var(--card)',
+                    height: 'var(--card)',
+                    top: 'calc(((100% - var(--card)) / (var(--count) - 1)) * var(--i))',
+                    left: 'calc(((100% - var(--card)) / (var(--count) - 1)) * var(--i))',
                     zIndex: idx + 10,
                   }}
-                  className={`absolute w-[280px] xl:w-[295px] aspect-square rounded-2xl p-5 flex flex-col justify-between overflow-hidden backdrop-blur-md cursor-pointer group select-none will-change-transform transition-all duration-[950ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:!z-50 hover:-translate-y-2 hover:scale-[1.04] ${
+                  className={`absolute rounded-2xl p-4 xl:p-5 flex flex-col justify-between overflow-hidden backdrop-blur-md cursor-pointer group select-none will-change-transform transition-all duration-[950ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:!z-50 hover:-translate-y-2 hover:scale-[1.04] ${
                     isVisible
                       ? 'translate-y-0 opacity-100'
                       : 'translate-y-[120%] opacity-0 pointer-events-none'

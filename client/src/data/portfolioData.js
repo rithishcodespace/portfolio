@@ -4,11 +4,11 @@ export const portfolioData = {
     navLinks: [
       { id: 'home', label: '~/' },
       { id: 'about', label: 'about' },
+      { id: 'projects', label: 'projects' },
       { id: 'skills', label: 'skills' },
       { id: 'exp', label: 'experience' },
-      { id: 'projects', label: 'projects' },
-      { id: 'certs', label: 'certs' },
       { id: 'achievements', label: 'achievements' },
+      { id: 'certs', label: 'certs' },
       { id: 'edu', label: 'education' },
       { id: 'contact', label: 'contact' },
     ],
@@ -681,6 +681,24 @@ export const portfolioData = {
         details:
           'Secured 1st place in Code With Curious, a coding competition organized by the BIT Code Circle Club, demonstrating strong problem-solving and programming skills.',
         image: '/images/code_with_curious.png',
+      },
+
+      {
+        fileName: 'cognee_hypothesis_connector.json',
+        step: '08',
+        icon: 'git-pull-request',
+        value: 'OPEN SOURCE',
+        label: 'Cognee Community Contributor',
+        tag: 'OPEN SOURCE CONTRIBUTION',
+        category: 'COGNEE / AI KNOWLEDGE GRAPH',
+        badge: 'COGNEE #6495',
+        color: 'emerald',
+        details:
+          'Built and merged the Hypothesis data source connector (#6495) into topoteretes/cognee, grouping web annotations, highlights, notes, and tags into structured Markdown with incremental sync.',
+        image: '/images/cognee_pr_merged.jpg',
+        url: 'https://github.com/topoteretes/cognee/pull/6495',
+        urlLabel: 'VIEW PR ON GITHUB',
+        urlDisplay: 'github.com/topoteretes/cognee/pull/6495',
       },
     ],
   },

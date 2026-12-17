@@ -10,7 +10,6 @@ import {
   Cpu,
   Target,
   ChevronRight,
-  Sparkles,
 } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -79,7 +78,7 @@ const Education = () => {
     const ctx = gsap.context(() => {
       if (prefersReducedMotion) return;
 
-      // 1. GSAP ScrollTrigger SVG Trajectory Curve Draw
+      // 1. GSAP ScrollTrigger SVG Trajectory Curve Draw (cards remain visible at all times)
       if (pathRef.current) {
         const length = pathRef.current.getTotalLength();
         gsap.set(pathRef.current, {
@@ -92,30 +91,14 @@ const Education = () => {
           ease: 'none',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 70%',
-            end: 'center 40%',
-            scrub: 0.8,
+            start: 'top 75%',
+            end: 'center 45%',
+            scrub: 0.6,
           },
         });
       }
 
-      // 2. Staggered Ascending Elevation Reveal
-      gsap.fromTo(
-        cardsRef.current.filter(Boolean),
-        { y: 48, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.16,
-          ease: 'expo.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 65%',
-            once: true,
-          },
-        }
-      );
+      ScrollTrigger.refresh();
     }, sectionRef);
 
     return () => ctx.revert();
@@ -183,7 +166,7 @@ const Education = () => {
             ref={(el) => {
               cardsRef.current[0] = el;
             }}
-            className="lg:mt-36 rounded-2xl bg-[#0c1618]/95 border border-[#00ff9d]/25 hover:border-[#00ff9d]/70 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 shadow-2xl hover:-translate-y-1.5"
+            className="lg:mt-24 xl:mt-36 rounded-2xl bg-[#0c1618]/95 border border-[#00ff9d]/25 hover:border-[#00ff9d]/70 p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 shadow-2xl hover:-translate-y-1.5"
           >
             <div>
               <div className="flex items-center justify-between mb-5">
@@ -221,7 +204,7 @@ const Education = () => {
             ref={(el) => {
               cardsRef.current[1] = el;
             }}
-            className="lg:mt-16 rounded-2xl bg-[#0e1a1d]/95 border-2 border-[#00ff9d] p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 shadow-[0_0_35px_rgba(0,255,157,0.2)] hover:-translate-y-1.5"
+            className="lg:mt-12 xl:mt-16 rounded-2xl bg-[#0e1a1d]/95 border-2 border-[#00ff9d] p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 shadow-[0_0_35px_rgba(0,255,157,0.2)] hover:-translate-y-1.5"
           >
             <div>
               <div className="flex items-center justify-between mb-5">
@@ -270,7 +253,7 @@ const Education = () => {
                   03
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00e5ff]/40 bg-[#00e5ff]/10 px-3 py-1 font-mono text-[10px] font-bold text-[#00e5ff]">
-                  <Sparkles className="w-3.5 h-3.5" />
+                  <Briefcase className="w-3.5 h-3.5" />
                   <span>{career.tag}</span>
                 </span>
               </div>

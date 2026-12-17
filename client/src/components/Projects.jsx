@@ -18,119 +18,147 @@ import { GithubIcon } from './Icons';
 const renderProjectIcon = (iconName) => {
   switch (iconName) {
     case 'shopping-cart':
-      return <ShoppingCart className="w-5 h-5 text-[#00ff9d]" />;
+      return <ShoppingCart className="w-4 h-4 text-[#00ff9d]" />;
     case 'database':
-      return <Database className="w-5 h-5 text-[#00e5ff]" />;
+      return <Database className="w-4 h-4 text-[#00e5ff]" />;
     case 'leaf':
-      return <Leaf className="w-5 h-5 text-emerald-400" />;
+      return <Leaf className="w-4 h-4 text-emerald-400" />;
     case 'search':
-      return <Search className="w-5 h-5 text-amber-400" />;
+      return <Search className="w-4 h-4 text-amber-400" />;
     case 'users':
-      return <Users className="w-5 h-5 text-[#00e5ff]" />;
+      return <Users className="w-4 h-4 text-[#00e5ff]" />;
     case 'tv':
-      return <Tv className="w-5 h-5 text-purple-400" />;
+      return <Tv className="w-4 h-4 text-purple-400" />;
     case 'brain':
-      return <Brain className="w-5 h-5 text-[#00ff9d]" />;
+      return <Brain className="w-4 h-4 text-[#00ff9d]" />;
     default:
-      return <Code className="w-5 h-5 text-[#00ff9d]" />;
+      return <Code className="w-4 h-4 text-[#00ff9d]" />;
   }
 };
 
-const ProjectCard = ({ proj }) => {
+const ProjectCard = ({ proj, index }) => {
   return (
-    <div className="group flex flex-col w-[85vw] sm:w-[440px] lg:w-[480px] shrink-0 bg-[#0c1618]/95 border border-[#00ff9d]/20 hover:border-[#00ff9d] rounded-2xl p-5 transition-colors duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] shadow-xl hover:shadow-[0_0_35px_rgba(0,255,157,0.18)]">
-      {/* Preview Image Frame (lenis.dev aspect-[4/3] showcase style) */}
+    <div
+      className={`group flex flex-col w-[86vw] sm:w-[420px] lg:w-[440px] xl:w-[480px] shrink-0 rounded-xl bg-[#0a1316] border transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] shadow-2xl overflow-hidden ${
+        proj.isHighlighted
+          ? 'border-[#00ff9d]/45 hover:border-[#00ff9d] shadow-[0_0_30px_rgba(0,255,157,0.12)]'
+          : 'border-slate-800 hover:border-[#00ff9d]/70'
+      }`}
+    >
+      {/* Top Window Bar */}
+      <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-800/80 bg-[#070e10] font-mono text-[11px]">
+        <div className="flex items-center gap-2 text-slate-400">
+          <span className="text-[#00ff9d] font-bold">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <span>/</span>
+          <span className="text-slate-200 font-semibold truncate max-w-[160px]">
+            {proj.fileName}
+          </span>
+        </div>
+        <div className="flex items-center gap-2">
+          {proj.isHighlighted && (
+            <span className="rounded bg-[#00ff9d]/12 border border-[#00ff9d]/35 px-2 py-0.5 text-[9px] font-bold text-[#00ff9d]">
+              FEATURED
+            </span>
+          )}
+          <span className="text-[#00e5ff] font-bold">{proj.period}</span>
+        </div>
+      </div>
+
+      {/* Crisp Preview Image Frame */}
       <a
         href={proj.liveUrl || proj.repoUrl}
         target="_blank"
         rel="noopener noreferrer"
         data-cursor="OPEN"
-        className="relative block aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#00ff9d]/20 bg-[#040c0e] mb-4"
+        className="relative block aspect-[16/10] w-full overflow-hidden border-b border-slate-800/80 bg-[#040c0e]"
       >
         {proj.image && (
           <img
             src={proj.image}
             alt={proj.title}
-            className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+            className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#070e10]/75 via-transparent to-transparent opacity-50 group-hover:opacity-15 transition-opacity duration-500" />
-        {/* Circular Arrow Badge */}
-        <div className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#00ff9d] text-[#070e10] opacity-0 translate-y-2 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:translate-y-0 shadow-[0_0_15px_rgba(0,255,157,0.5)]">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0a1316] to-transparent" />
+        <div className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-lg bg-[#00ff9d] text-[#070e10] opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0 shadow-[0_0_15px_rgba(0,255,157,0.5)]">
           <ArrowUpRight className="h-4 w-4" />
         </div>
-        {proj.isHighlighted && (
-          <span className="absolute top-3 left-3 rounded-md bg-[#070e10]/90 border border-[#00ff9d]/40 px-2.5 py-1 text-[10px] font-mono font-bold text-[#00ff9d] tracking-wider">
-            ● FEATURED
-          </span>
-        )}
       </a>
 
-      {/* Icon + Title + Year */}
-      <div className="flex items-center justify-between gap-3 mb-2.5">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="p-2 rounded-lg bg-[#071113] border border-slate-800 shrink-0">
-            {renderProjectIcon(proj.icon)}
+      {/* Card Body */}
+      <div className="flex flex-1 flex-col justify-between p-5">
+        <div>
+          {/* Icon + Sharp Title */}
+          <div className="flex items-center gap-2.5 mb-3">
+            <div className="p-2 rounded-lg bg-[#071113] border border-slate-800 shrink-0">
+              {renderProjectIcon(proj.icon)}
+            </div>
+            <h3 className="font-mono text-xl font-extrabold tracking-tight text-white group-hover:text-[#00ff9d] transition-colors truncate">
+              {proj.title}
+            </h3>
           </div>
-          <h3 className="font-mono text-lg sm:text-xl font-extrabold text-slate-100 group-hover:text-[#00ff9d] transition-colors truncate">
-            {proj.title}
-          </h3>
-        </div>
-        <span className="font-mono text-xs font-bold text-[#00e5ff] bg-[#00e5ff]/10 border border-[#00e5ff]/25 px-2.5 py-0.5 rounded-full shrink-0">
-          {proj.period}
-        </span>
-      </div>
 
-      {/* Primary Summary Bullet */}
-      <p className="font-mono text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-3 mb-4">
-        {proj.bullets?.[0]}
-      </p>
-
-      {/* Tech Stack Tags */}
-      {proj.techStack && (
-        <div className="flex flex-wrap gap-1.5 mb-4 mt-auto">
-          {proj.techStack
-            .split(',')
-            .slice(0, 5)
-            .map((tech, idx) => (
-              <span
-                key={idx}
-                className="rounded border border-slate-800 bg-[#071113] px-2 py-0.5 font-mono text-[11px] text-slate-300"
-              >
-                {tech.trim()}
-              </span>
+          {/* 2 Crisp Engineering Bullets */}
+          <ul className="space-y-1.5 mb-4 font-mono text-xs text-slate-300 leading-relaxed">
+            {proj.bullets?.slice(0, 2).map((bullet, bIdx) => (
+              <li key={bIdx} className="flex items-start gap-2">
+                <span className="text-[#00ff9d] mt-0.5 shrink-0">▸</span>
+                <span className="line-clamp-2">{bullet}</span>
+              </li>
             ))}
+          </ul>
         </div>
-      )}
 
-      {/* Action Links */}
-      <div className="flex items-center gap-2.5 pt-3 border-t border-slate-800/70">
-        {proj.liveUrl && (
-          <a
-            href={proj.liveUrl.startsWith('http') ? proj.liveUrl : `https://${proj.liveUrl}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#00ff9d] text-[#070e10] hover:bg-[#00ff9d]/90 px-3 py-2.5 font-mono text-xs font-bold transition-transform active:scale-95"
-          >
-            <ExternalLink className="w-3.5 h-3.5" />
-            <span>LIVE DEMO</span>
-          </a>
-        )}
-        {proj.repoUrl && proj.repoUrl !== '#' && (
-          <a
-            href={proj.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2.5 font-mono text-xs font-bold transition-all active:scale-95 ${
-              !proj.liveUrl
-                ? 'bg-[#00ff9d] text-[#070e10] border-[#00ff9d] hover:bg-[#00ff9d]/90'
-                : 'bg-[#071113] border-[#00ff9d]/40 text-[#00ff9d] hover:bg-[#00ff9d] hover:text-[#070e10]'
-            }`}
-          >
-            <GithubIcon className="w-3.5 h-3.5" />
-            <span>REPOSITORY</span>
-          </a>
-        )}
+        <div>
+          {/* Sharp Tech Stack Pills */}
+          {proj.techStack && (
+            <div className="flex flex-wrap gap-1.5 mb-4">
+              {proj.techStack
+                .split(',')
+                .slice(0, 5)
+                .map((tech, idx) => (
+                  <span
+                    key={idx}
+                    className="rounded border border-[#00ff9d]/20 bg-[#071113] px-2 py-0.5 font-mono text-[10px] font-medium text-slate-200"
+                  >
+                    {tech.trim()}
+                  </span>
+                ))}
+            </div>
+          )}
+
+          {/* Action Links */}
+          <div className="flex items-center gap-2.5 pt-3 border-t border-slate-800/80">
+            {proj.liveUrl && (
+              <a
+                href={proj.liveUrl.startsWith('http') ? proj.liveUrl : `https://${proj.liveUrl}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#00ff9d] text-[#070e10] hover:bg-[#00ff9d]/90 px-3 py-2.5 font-mono text-xs font-bold transition-transform active:scale-95"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>LIVE DEMO</span>
+              </a>
+            )}
+            {proj.repoUrl && proj.repoUrl !== '#' && (
+              <a
+                href={proj.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2.5 font-mono text-xs font-bold transition-all active:scale-95 ${
+                  !proj.liveUrl
+                    ? 'bg-[#00ff9d] text-[#070e10] border-[#00ff9d] hover:bg-[#00ff9d]/90'
+                    : 'bg-[#071113] border-[#00ff9d]/35 text-[#00ff9d] hover:bg-[#00ff9d] hover:text-[#070e10]'
+                }`}
+              >
+                <GithubIcon className="w-3.5 h-3.5" />
+                <span>REPOSITORY</span>
+              </a>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -175,7 +203,7 @@ const Projects = () => {
 
   return (
     <section id="projects" className="relative z-10 py-20 sm:py-28">
-      {/* Editorial Intro Header (lenis.dev Section 3 top grid) */}
+      {/* Editorial Intro Header */}
       <div className="px-4 sm:px-8 lg:px-12 max-w-[1440px] mx-auto mb-10 lg:mb-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-6">
@@ -194,7 +222,7 @@ const Projects = () => {
         </div>
       </div>
 
-      {/* Desktop: Sticky Horizontal Scroll Showcase (lenis.dev Section 3) */}
+      {/* Desktop: Sticky Horizontal Scroll Showcase */}
       <div ref={stickyTrackRef} className="hidden lg:block relative h-[320vh]">
         <div className="sticky top-0 h-screen flex flex-col justify-center overflow-hidden pt-16">
           <motion.div
@@ -203,7 +231,7 @@ const Projects = () => {
             className="flex items-stretch gap-7 pr-12 will-change-transform"
           >
             {list.map((proj, idx) => (
-              <ProjectCard key={idx} proj={proj} />
+              <ProjectCard key={idx} proj={proj} index={idx} />
             ))}
           </motion.div>
 
@@ -222,7 +250,7 @@ const Projects = () => {
         <div className="flex gap-5 overflow-x-auto pb-6 snap-x snap-mandatory no-scrollbar">
           {list.map((proj, idx) => (
             <div key={idx} className="snap-start">
-              <ProjectCard proj={proj} />
+              <ProjectCard proj={proj} index={idx} />
             </div>
           ))}
         </div>

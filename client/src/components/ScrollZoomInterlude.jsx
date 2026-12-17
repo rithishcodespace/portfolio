@@ -2,8 +2,11 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 
 /**
- * Lenis.dev Section 4: Sticky Scroll-Zoom Typographic Interlude
- * Top-left headline + Center zooming display title + Bottom-right payoff
+ * Clean Scroll-Zoom Letter Portal:
+ * - Top/bottom headlines slide cleanly out of the way in the first 35% of scroll.
+ * - Single-line "RITHISH" zooms smoothly into the solid center stem of "H"
+ *   (no nested scale multiplication, no multi-line gap).
+ * - Cleanly transitions out into #070e10 for the Skills section.
  */
 const ScrollZoomInterlude = () => {
   const containerRef = useRef(null);
@@ -13,57 +16,76 @@ const ScrollZoomInterlude = () => {
     offset: ['start start', 'end end'],
   });
 
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 180,
+  const smooth = useSpring(scrollYProgress, {
+    stiffness: 140,
     damping: 28,
     restDelta: 0.001,
   });
 
-  const topTranslateY = useTransform(smoothProgress, [0, 1], ['0%', '-60%']);
-  const centerScale = useTransform(smoothProgress, [0, 0.55, 1], [0.45, 1.15, 2.1]);
-  const centerOpacity = useTransform(smoothProgress, [0, 0.25, 0.85, 1], [0, 1, 1, 0.15]);
-  const barScaleX = useTransform(smoothProgress, [0, 1], [0.05, 1]);
+  // Top & bottom headlines part cleanly and fade out early
+  const topY = useTransform(smooth, [0, 0.38], ['0%', '-50%']);
+  const bottomY = useTransform(smooth, [0, 0.38], ['0%', '50%']);
+  const framingOpacity = useTransform(smooth, [0, 0.15, 0.4], [1, 1, 0]);
+
+  // Exponentially paced scale keyframes so visual zoom velocity feels constant & smooth
+  const wordOpacity = useTransform(smooth, [0.04, 0.22, 0.8, 0.94], [0, 1, 1, 0]);
+  const wordScale = useTransform(
+    smooth,
+    [0.04, 0.25, 0.45, 0.68, 0.92],
+    [0.45, 1.0, 1.4, 8, 52]
+  );
+
+  // Full #00ff9d green screen once inside the "I" of THINK, then fades cleanly into #070e10
+  const greenFillOpacity = useTransform(smooth, [0.58, 0.76, 0.86, 1], [0, 1, 1, 0]);
 
   return (
     <section
       ref={containerRef}
-      className="relative h-[260vh] text-slate-100 select-none"
+      className="relative h-[280vh] text-slate-100 select-none"
     >
-      <div className="sticky top-0 mx-auto flex h-screen w-full max-w-[1440px] flex-col justify-between overflow-hidden px-4 sm:px-8 lg:px-12 pt-24 pb-10">
-        {/* Expanding Horizontal Green Divider */}
+      <div className="sticky top-0 mx-auto h-screen w-full overflow-hidden">
+        {/* Clean Green-to-Dark Exit Wash */}
         <motion.div
-          style={{ scaleX: barScaleX }}
-          className="pointer-events-none absolute top-1/2 left-0 right-0 h-[1px] origin-center bg-[#00ff9d]/30"
+          style={{ opacity: greenFillOpacity }}
+          className="pointer-events-none absolute inset-0 z-30 bg-[#00ff9d]"
         />
 
-        {/* Top-Left Giant Display */}
-        <motion.div style={{ y: topTranslateY }} className="relative z-10">
-          <h2 className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] leading-[0.88]">
-            SO WE ENGINEER
-            <br />
-            <span className="text-[#00ff9d]">DISTRIBUTED</span>
-          </h2>
-        </motion.div>
-
-        {/* Center Zooming Display Statement */}
+        {/* Framing Headlines (Independent from center zoom scale) */}
         <motion.div
-          style={{ scale: centerScale, opacity: centerOpacity }}
-          className="pointer-events-none absolute inset-0 flex items-center justify-center text-center z-20"
+          style={{ opacity: framingOpacity }}
+          className="relative mx-auto flex h-full w-full max-w-[1440px] flex-col justify-between px-4 sm:px-8 lg:px-12 pt-28 pb-12"
         >
-          <h2 className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[7rem] text-[#00ff9d] text-glow-green leading-[0.88]">
-            RITHISH.DEV
+          <motion.h2
+            style={{ y: topY }}
+            className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[7rem] leading-[0.88] will-change-transform"
+          >
+            UNDERSTAND
             <br />
-            <span className="text-white">BACKEND &amp; AI</span>
-          </h2>
+            <span className="text-[#00ff9d]">THE INTERNALS</span>
+          </motion.h2>
+
+          <motion.h2
+            style={{ y: bottomY }}
+            className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[7rem] leading-[0.88] self-end text-end will-change-transform"
+          >
+            ENGINEER
+            <br />
+            <span className="text-[#00e5ff]">THE SOLUTION</span>
+          </motion.h2>
         </motion.div>
 
-        {/* Bottom-Right Giant Display */}
-        <div className="relative z-10 self-end text-end">
-          <h2 className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] leading-[0.88]">
-            SYSTEMS THAT
-            <br />
-            <span className="text-[#00e5ff]">ACTUALLY SCALE</span>
-          </h2>
+        {/* Center Single-Line Letter Zoom ("I" in THINK sits at exact 50% 50%) */}
+        <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center overflow-hidden">
+          <motion.h2
+            style={{
+              scale: wordScale,
+              opacity: wordOpacity,
+              transformOrigin: '50% 50%',
+            }}
+            className="font-display text-7xl sm:text-9xl lg:text-[10rem] leading-none text-[#00ff9d] whitespace-nowrap will-change-transform"
+          >
+            THINK
+          </motion.h2>
         </div>
       </div>
     </section>
@@ -71,4 +93,3 @@ const ScrollZoomInterlude = () => {
 };
 
 export default ScrollZoomInterlude;
-

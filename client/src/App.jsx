@@ -52,9 +52,10 @@ const PublicPortfolio = () => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
+      syncTouch: false,
     });
     lenisRef.current = lenis;
 
@@ -64,37 +65,22 @@ const PublicPortfolio = () => {
     gsap.ticker.add(updateTicker);
     gsap.ticker.lagSmoothing(0);
 
-    // GSAP ScrollTrigger Footer Parallax Choreography
+    // GSAP ScrollTrigger Footer Reveal (always lands at 100% opacity and x: 0)
     const ctx = gsap.context(() => {
       if (footerRef.current && footerTopRef.current && footerBottomRef.current) {
         gsap.fromTo(
-          footerTopRef.current,
-          { x: -60, opacity: 0.35 },
+          [footerTopRef.current, footerBottomRef.current],
+          { y: 36, opacity: 0 },
           {
-            x: 0,
+            y: 0,
             opacity: 1,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: footerRef.current,
-              start: 'top 90%',
-              end: 'center center',
-              scrub: 0.8,
-            },
-          }
-        );
-
-        gsap.fromTo(
-          footerBottomRef.current,
-          { x: 60, opacity: 0.35 },
-          {
-            x: 0,
-            opacity: 1,
-            ease: 'none',
+            duration: 0.85,
+            stagger: 0.12,
+            ease: 'expo.out',
             scrollTrigger: {
               trigger: footerRef.current,
               start: 'top 85%',
-              end: 'bottom 95%',
-              scrub: 0.8,
+              once: true,
             },
           }
         );
@@ -132,7 +118,7 @@ const PublicPortfolio = () => {
       {/* Lenis.dev Frosted Header + Scroll Progress Bar */}
       <Navbar lenisRef={lenisRef} />
 
-      {/* Main Content Sections */}
+      {/* Main Content Sections (Optimized UX Narrative + Scroll Pacing) */}
       <main className="relative z-10">
         <Hero lenisRef={lenisRef} />
         <VelocityMarquee />
@@ -141,20 +127,20 @@ const PublicPortfolio = () => {
         <ScrollZoomInterlude />
         <Skills />
         <Experience />
-        <Certifications />
         <Achievements />
+        <Certifications />
         <Education />
         <Contact />
       </main>
 
-      {/* Lenis.dev Full-Viewport Editorial Footer with GSAP Scrubbed Motion */}
+      {/* Lenis.dev Full-Viewport Editorial Footer */}
       <footer
         ref={footerRef}
-        className="relative z-10 min-h-[75vh] border-t border-[#00ff9d]/15 px-4 sm:px-8 lg:px-12 py-16 flex flex-col justify-between max-w-[1440px] mx-auto overflow-hidden"
+        className="relative z-10 min-h-[65svh] sm:min-h-[75svh] border-t border-[#00ff9d]/15 px-4 sm:px-8 lg:px-12 py-12 sm:py-16 flex flex-col justify-between max-w-[1440px] mx-auto overflow-hidden"
       >
         <div
           ref={footerTopRef}
-          className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] leading-[0.88] self-start will-change-transform"
+          className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[7rem] leading-[0.88] self-start will-change-transform"
         >
           RITHISH IS
           <br />
@@ -163,7 +149,7 @@ const PublicPortfolio = () => {
 
         <div
           ref={footerBottomRef}
-          className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[7.5rem] leading-[0.88] self-end text-end my-8 will-change-transform"
+          className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[7rem] leading-[0.88] self-end text-end my-8 will-change-transform"
         >
           SCALABLE BACKENDS
           <br />

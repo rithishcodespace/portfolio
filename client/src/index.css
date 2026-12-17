@@ -27,7 +27,8 @@
     background-color: #070e10;
     color: #e2e8f0;
     font-family: var(--font-mono);
-    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
@@ -118,12 +119,14 @@
   background: #00ff9d33;
 }
 
-/* 3D Flip Card Utilities */
+/* 3D Flip Card Utilities (Cross-browser Safari/Chrome/Firefox) */
 .perspective-1000 {
+  -webkit-perspective: 1000px;
   perspective: 1000px;
 }
 
 .transform-style-3d {
+  -webkit-transform-style: preserve-3d;
   transform-style: preserve-3d;
 }
 

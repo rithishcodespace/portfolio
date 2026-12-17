@@ -340,6 +340,11 @@
       "details": "Fixed false negatives in ESLint's core no-loss-of-precision rule by properly handling IEEE 754 float64 underflow to 0 and -0 for subnormal numeric literals."
     },
     {
+      "title": "Cognee Community Contributor (PR #6495)",
+      "details": "Built and merged the Hypothesis data source connector into topoteretes/cognee, combining web annotations, highlights, notes, and tags into structured Markdown with incremental retrieval support.",
+      "link": "https://github.com/topoteretes/cognee/pull/6495"
+    },
+    {
       "title": "1st Place - IEEE DevSpark Hackathon",
       "details": "Awarded first place with a ₹10,000 cash prize in the National Level Hackathon organized by IEEE."
     },

@@ -1,9 +1,6 @@
 import { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { portfolioData } from '../data/portfolioData';
-
-gsap.registerPlugin(ScrollTrigger);
 import { Zap, Terminal, FileText } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import RequestResumeModal from './RequestResumeModal';
@@ -104,21 +101,6 @@ const Hero = ({ lenisRef }) => {
           '-=0.45'
         )
         .to(scrollHintRef.current, { opacity: 1, y: 0, duration: 0.6 }, '-=0.4');
-
-      // Scrubbed GSAP ScrollTrigger parallax on portrait when scrolling past Hero
-      if (portraitRef.current && heroRef.current) {
-        gsap.to(portraitRef.current, {
-          y: 65,
-          opacity: 0.25,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
-      }
     }, heroRef);
 
     return () => ctx.revert();
@@ -157,7 +139,7 @@ const Hero = ({ lenisRef }) => {
     <section
       id="home"
       ref={heroRef}
-      className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 pb-0 pt-20 select-none sm:px-6 lg:px-10 xl:px-12"
+      className="relative flex min-h-[100svh] items-center justify-center overflow-hidden px-4 pb-0 pt-24 sm:px-6 lg:px-10 xl:px-12 lg:pt-20 select-none"
     >
       {/* Interactive dot grid */}
       <div
@@ -179,9 +161,9 @@ const Hero = ({ lenisRef }) => {
       />
 
       {/* Main 12-col Editorial Grid (Preserving large portrait + left typography) */}
-      <div className="relative z-10 mx-auto grid min-h-[calc(100vh-5rem)] w-full max-w-[1440px] grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-4 xl:gap-6">
+      <div className="relative z-10 mx-auto grid min-h-[calc(100svh-6rem)] lg:min-h-[calc(100svh-5rem)] w-full max-w-[1440px] grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-4 xl:gap-6">
         {/* LEFT COLUMN: Editorial Introduction */}
-        <div className="relative z-20 flex min-w-0 flex-col items-start justify-center space-y-4 py-4 text-left -translate-y-4 sm:space-y-5 sm:-translate-y-6 lg:col-span-7 lg:space-y-6 lg:py-6 lg:-translate-y-10">
+        <div className="relative z-20 flex min-w-0 flex-col items-start justify-center space-y-4 py-4 text-left sm:space-y-5 lg:col-span-7 lg:space-y-5 lg:py-6 lg:-translate-y-4 xl:-translate-y-8">
           {/* Terminal session pill */}
           <div
             ref={sessionBadgeRef}
@@ -278,19 +260,21 @@ const Hero = ({ lenisRef }) => {
           </div>
         </div>
 
-        {/* RIGHT COLUMN: Preserved Enlarged Portrait */}
+        {/* RIGHT COLUMN: Fixed-Size Portrait (Consistent across all browsers & laptops) */}
         <div
           ref={portraitRef}
-          className="pointer-events-none relative z-10 flex w-full min-w-0 items-end justify-center self-end select-none lg:col-span-5 lg:h-[calc(100vh-5rem)] lg:justify-end"
+          className="pointer-events-none relative z-10 flex w-full min-w-0 items-end justify-center self-end select-none lg:col-span-5 lg:h-[calc(100svh-5rem)] lg:justify-end"
         >
           <div className="pointer-events-none absolute bottom-[5%] right-[-5%] h-[65%] w-full rounded-full bg-[#00ff9d]/15 blur-[100px]" />
 
-          <picture className="relative z-10 flex w-full max-w-[370px] items-end justify-center sm:max-w-[450px] md:max-w-[530px] lg:absolute lg:bottom-0 lg:right-[-5rem] lg:w-[min(62vw,820px)] lg:max-w-none xl:right-[-7rem] xl:w-[min(65vw,950px)] 2xl:right-[-12rem] 2xl:w-[min(65vw,1000px)]">
+          <picture className="relative z-10 flex w-[330px] sm:w-[430px] md:w-[510px] aspect-[1024/853] items-end justify-center lg:absolute lg:bottom-0 lg:right-[-4rem] lg:w-[790px] xl:right-[-6.5rem] xl:w-[980px] 2xl:right-[-7.5rem] 2xl:w-[1010px]">
             <source srcSet={portraitWebp} type="image/webp" />
             <img
               src={portraitPng}
+              width="1024"
+              height="853"
               alt="Rithish S — engraved digital portrait"
-              className="block h-auto w-full max-h-[56vh] object-contain object-bottom sm:max-h-[66vh] md:max-h-[73vh] lg:max-h-none lg:w-full select-none pointer-events-none"
+              className="block h-full w-full object-contain object-bottom select-none pointer-events-none"
               loading="eager"
               decoding="async"
               draggable="false"

@@ -91,7 +91,7 @@ const Navbar = ({ lenisRef }) => {
       <header className="fixed top-0 left-0 right-0 z-50 h-20 px-4 sm:px-8 lg:px-12 flex items-center">
         <div className="mx-auto w-full max-w-[1440px] grid grid-cols-6 lg:grid-cols-12 items-center gap-4">
           {/* Left Navigation Links (Desktop) */}
-          <nav className="hidden lg:flex lg:col-span-5 items-center gap-6">
+          <nav className="hidden lg:flex lg:col-span-5 items-center gap-3.5 xl:gap-6">
             {leftLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -99,7 +99,7 @@ const Navbar = ({ lenisRef }) => {
                   key={link.id}
                   type="button"
                   onClick={() => handleNavClick(link.id)}
-                  className={`text-xs uppercase tracking-widest transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer select-none ${
+                  className={`text-[11px] xl:text-xs uppercase tracking-wider xl:tracking-widest transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer select-none whitespace-nowrap ${
                     isActive
                       ? 'text-[#00ff9d] font-bold opacity-100'
                       : 'text-slate-300 opacity-70 hover:opacity-100 hover:text-[#00ff9d]'
@@ -132,7 +132,7 @@ const Navbar = ({ lenisRef }) => {
           </div>
 
           {/* Right Navigation Links + Scroll Telemetry (Desktop) */}
-          <nav className="hidden lg:flex lg:col-span-5 items-center justify-end gap-5">
+          <nav className="hidden lg:flex lg:col-span-5 items-center justify-end gap-3.5 xl:gap-5">
             {rightLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -140,7 +140,7 @@ const Navbar = ({ lenisRef }) => {
                   key={link.id}
                   type="button"
                   onClick={() => handleNavClick(link.id)}
-                  className={`text-xs uppercase tracking-widest transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer select-none ${
+                  className={`text-[11px] xl:text-xs uppercase tracking-wider xl:tracking-widest transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer select-none whitespace-nowrap ${
                     isActive
                       ? 'text-[#00ff9d] font-bold opacity-100'
                       : 'text-slate-300 opacity-70 hover:opacity-100 hover:text-[#00ff9d]'
