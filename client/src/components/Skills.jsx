@@ -69,6 +69,7 @@ const CascadeSkillCard = ({ cat, idx, total, scrollYProgress, onSelect }) => {
         zIndex: idx + 10,
       }}
       onClick={() => onSelect(cat)}
+      data-cursor="INSPECT"
       className={`absolute w-[270px] xl:w-[300px] aspect-square rounded-2xl p-5 flex flex-col justify-between backdrop-blur-md cursor-pointer group transition-all duration-300 hover:!z-50 hover:scale-[1.03] select-none ${
         cat.isHighlighted
           ? 'bg-[#0e1a1d]/92 border border-[#00ff9d] shadow-[0_0_30px_rgba(0,255,157,0.25)]'

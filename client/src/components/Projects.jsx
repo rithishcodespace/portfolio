@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { motion, useScroll, useTransform, useSpring, useMotionValueEvent } from 'framer-motion';
 import { portfolioData } from '../data/portfolioData';
 import {
   ArrowUpRight,
@@ -44,6 +44,7 @@ const ProjectCard = ({ proj }) => {
         href={proj.liveUrl || proj.repoUrl}
         target="_blank"
         rel="noopener noreferrer"
+        data-cursor="OPEN"
         className="relative block aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#00ff9d]/20 bg-[#040c0e] mb-4"
       >
         {proj.image && (
@@ -140,6 +141,7 @@ const Projects = () => {
   const stickyTrackRef = useRef(null);
   const trackInnerRef = useRef(null);
   const [maxShift, setMaxShift] = useState(2800);
+  const [activeIdx, setActiveIdx] = useState(1);
 
   useEffect(() => {
     const updateShift = () => {
@@ -156,6 +158,11 @@ const Projects = () => {
   const { scrollYProgress } = useScroll({
     target: stickyTrackRef,
     offset: ['start start', 'end end'],
+  });
+
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    const next = Math.min(list.length, Math.max(1, Math.round(latest * (list.length - 1)) + 1));
+    setActiveIdx(next);
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
@@ -189,7 +196,7 @@ const Projects = () => {
 
       {/* Desktop: Sticky Horizontal Scroll Showcase (lenis.dev Section 3) */}
       <div ref={stickyTrackRef} className="hidden lg:block relative h-[320vh]">
-        <div className="sticky top-0 h-screen flex items-center overflow-hidden pt-16">
+        <div className="sticky top-0 h-screen flex flex-col justify-center overflow-hidden pt-16">
           <motion.div
             ref={trackInnerRef}
             style={{ x }}
@@ -199,6 +206,14 @@ const Projects = () => {
               <ProjectCard key={idx} proj={proj} />
             ))}
           </motion.div>
+
+          {/* Live Horizontal Project Index Counter */}
+          <div className="px-12 mt-6 flex items-center justify-between font-mono text-xs text-slate-400">
+            <span className="text-[#00ff9d] font-bold">
+              {String(activeIdx).padStart(2, '0')} / {String(list.length).padStart(2, '0')}
+            </span>
+            <span>[ SCROLL TO EXPLORE PROJECTS ]</span>
+          </div>
         </div>
       </div>
 

@@ -64,6 +64,7 @@ const Achievements = () => {
                       title: item.label,
                     })
                   }
+                  data-cursor="EXPAND"
                   className="relative mb-5 aspect-[16/9] rounded-xl overflow-hidden border border-slate-800 bg-black/70 cursor-pointer group"
                 >
                   <img

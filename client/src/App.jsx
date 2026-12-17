@@ -16,6 +16,8 @@ import Achievements from './components/Achievements';
 import Education from './components/Education';
 import Contact from './components/Contact';
 import LenisButton from './components/LenisButton';
+import VelocityMarquee from './components/VelocityMarquee';
+import CustomCursor from './components/CustomCursor';
 import { RithishLogo } from './components/Icons';
 import { Mail } from 'lucide-react';
 import AdminLogin from './components/admin/AdminLogin';
@@ -76,12 +78,16 @@ const PublicPortfolio = () => {
       {/* Animated Live Dot Particle Background */}
       <ParticleBackground />
 
+      {/* Obys / Awwwards Precision Cursor Follower */}
+      <CustomCursor />
+
       {/* Lenis.dev Frosted Header + Scroll Progress Bar */}
       <Navbar lenisRef={lenisRef} />
 
       {/* Main Content Sections */}
       <main className="relative z-10">
         <Hero lenisRef={lenisRef} />
+        <VelocityMarquee />
         <About />
         <Projects />
         <ScrollZoomInterlude />

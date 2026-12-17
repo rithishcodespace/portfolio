@@ -1,17 +1,22 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring, useMotionValueEvent } from 'framer-motion';
 import { portfolioData } from '../data/portfolioData';
 import { RithishLogo } from './Icons';
 
 const Navbar = ({ lenisRef }) => {
   const [activeSection, setActiveSection] = useState('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrollPercent, setScrollPercent] = useState(0);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 220,
     damping: 30,
     restDelta: 0.001,
+  });
+
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    setScrollPercent(Math.round(latest * 100));
   });
 
   useEffect(() => {
@@ -126,8 +131,8 @@ const Navbar = ({ lenisRef }) => {
             </a>
           </div>
 
-          {/* Right Navigation Links (Desktop) */}
-          <nav className="hidden lg:flex lg:col-span-5 items-center justify-end gap-6">
+          {/* Right Navigation Links + Scroll Telemetry (Desktop) */}
+          <nav className="hidden lg:flex lg:col-span-5 items-center justify-end gap-5">
             {rightLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -145,6 +150,9 @@ const Navbar = ({ lenisRef }) => {
                 </button>
               );
             })}
+            <span className="font-mono text-[11px] font-bold text-[#00ff9d] bg-[#00ff9d]/10 border border-[#00ff9d]/30 px-2 py-0.5 rounded tabular-nums">
+              {String(scrollPercent).padStart(2, '0')}%
+            </span>
           </nav>
 
           {/* Mobile 2-Bar Minimal Toggle */}

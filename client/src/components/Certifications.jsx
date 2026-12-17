@@ -89,6 +89,7 @@ const Certifications = () => {
                     fileName: item.fileName,
                   })
                 }
+                data-cursor="INSPECT"
                 className="relative mb-4 aspect-[16/10] rounded-xl overflow-hidden border border-slate-800 bg-black/70 cursor-pointer group/img"
               >
                 <img
