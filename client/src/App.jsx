@@ -140,7 +140,7 @@ const PublicPortfolio = () => {
       >
         <div
           ref={footerTopRef}
-          className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[7rem] leading-[0.88] self-start will-change-transform"
+          className="font-display text-fluid-xl leading-[0.88] self-start will-change-transform"
         >
           RITHISH IS
           <br />
@@ -149,7 +149,7 @@ const PublicPortfolio = () => {
 
         <div
           ref={footerBottomRef}
-          className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[7rem] leading-[0.88] self-end text-end my-8 will-change-transform"
+          className="font-display text-fluid-xl leading-[0.88] self-end text-end my-8 will-change-transform"
         >
           SCALABLE BACKENDS
           <br />

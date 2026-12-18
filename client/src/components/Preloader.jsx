@@ -217,7 +217,7 @@ const Preloader = ({ onComplete }) => {
 
         {/* Center Editorial Statement */}
         <div className="my-auto max-w-5xl">
-          <div className="font-display text-6xl sm:text-8xl xl:text-[7.5rem] leading-[0.88] tracking-normal">
+          <div className="font-display text-fluid-xl leading-[0.88] tracking-normal">
             <div className="overflow-hidden">
               <div
                 ref={(el) => {

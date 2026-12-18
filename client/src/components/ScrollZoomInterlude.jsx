@@ -57,7 +57,7 @@ const ScrollZoomInterlude = () => {
         >
           <motion.h2
             style={{ y: topY }}
-            className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[7rem] leading-[0.88] will-change-transform"
+            className="font-display text-fluid-xl leading-[0.88] will-change-transform"
           >
             UNDERSTAND
             <br />
@@ -66,7 +66,7 @@ const ScrollZoomInterlude = () => {
 
           <motion.h2
             style={{ y: bottomY }}
-            className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-[7rem] leading-[0.88] self-end text-end will-change-transform"
+            className="font-display text-fluid-xl leading-[0.88] self-end text-end will-change-transform"
           >
             ENGINEER
             <br />
@@ -82,7 +82,7 @@ const ScrollZoomInterlude = () => {
               opacity: wordOpacity,
               transformOrigin: '50% 50%',
             }}
-            className="font-display text-7xl sm:text-9xl lg:text-[10rem] leading-none text-[#00ff9d] whitespace-nowrap will-change-transform"
+            className="font-display text-fluid-zoom leading-none text-[#00ff9d] whitespace-nowrap will-change-transform"
           >
             THINK
           </motion.h2>

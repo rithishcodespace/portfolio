@@ -175,8 +175,8 @@ const Hero = ({ lenisRef }) => {
             </span>
           </div>
 
-          {/* Giant Editorial Display Name (lenis.dev Anton display scale) */}
-          <h1 className="font-display inline-flex max-w-full flex-nowrap items-center whitespace-nowrap text-4xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-[5.75rem] tracking-normal">
+          {/* Giant Editorial Display Name (Fluid clamp across 320px -> 2560px) */}
+          <h1 className="font-display text-fluid-hero inline-flex max-w-full flex-nowrap items-center whitespace-nowrap tracking-normal">
             <span
               ref={tagOpenRef}
               className="mr-1 inline-block shrink-0 text-white opacity-95"
@@ -267,7 +267,7 @@ const Hero = ({ lenisRef }) => {
         >
           <div className="pointer-events-none absolute bottom-[5%] right-[-5%] h-[65%] w-full rounded-full bg-[#00ff9d]/15 blur-[100px]" />
 
-          <picture className="relative z-10 flex w-[330px] sm:w-[430px] md:w-[510px] aspect-[1024/853] items-end justify-center lg:absolute lg:bottom-0 lg:right-[-4rem] lg:w-[790px] xl:right-[-6.5rem] xl:w-[980px] 2xl:right-[-7.5rem] 2xl:w-[1010px]">
+          <picture className="relative z-10 flex w-[clamp(240px,78vw,480px)] aspect-[1024/853] items-end justify-center lg:absolute lg:bottom-0 lg:right-[clamp(-7.5rem,-4vw,-2rem)] lg:w-[clamp(560px,52vw,980px)] lg:max-h-[calc(100svh-5.5rem)]">
             <source srcSet={portraitWebp} type="image/webp" />
             <img
               src={portraitPng}

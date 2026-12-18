@@ -40,7 +40,7 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="relative z-10 py-24 sm:py-32 px-4 sm:px-8 lg:px-12 max-w-[1440px] mx-auto"
+      className="relative z-10 section-pad px-4 sm:px-8 lg:px-12 max-w-[1440px] mx-auto"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
         {/* Left Editorial Contact Details */}
@@ -49,7 +49,7 @@ const Contact = () => {
             <span className="font-mono text-xs uppercase tracking-widest text-[#00ff9d] block mb-2">
               $ {headingCommand}
             </span>
-            <h2 className="font-display text-5xl sm:text-7xl text-slate-100 leading-[0.9]">
+            <h2 className="font-display text-fluid-section text-slate-100 leading-[0.9]">
               LET&apos;S <span className="text-[#00ff9d]">CONNECT</span>
             </h2>
           </div>

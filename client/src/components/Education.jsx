@@ -108,7 +108,7 @@ const Education = () => {
     <section
       id="edu"
       ref={sectionRef}
-      className="relative z-10 py-24 sm:py-36 px-4 sm:px-8 lg:px-12 max-w-[1440px] mx-auto overflow-hidden"
+      className="relative z-10 section-pad px-4 sm:px-8 lg:px-12 max-w-[1440px] mx-auto overflow-hidden"
     >
       {/* Header */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16">
@@ -116,7 +116,7 @@ const Education = () => {
           <span className="font-mono text-xs uppercase tracking-widest text-[#00ff9d] block mb-2">
             $ {headingCommand}
           </span>
-          <h2 className="font-display text-5xl sm:text-7xl text-slate-100">
+          <h2 className="font-display text-fluid-section text-slate-100">
             CAREER <span className="text-[#00ff9d]">TRAJECTORY</span>
           </h2>
         </div>

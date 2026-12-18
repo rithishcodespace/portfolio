@@ -39,7 +39,7 @@ const renderProjectIcon = (iconName) => {
 const ProjectCard = ({ proj, index }) => {
   return (
     <div
-      className={`group flex flex-col w-[86vw] sm:w-[420px] lg:w-[440px] xl:w-[480px] shrink-0 rounded-xl bg-[#0a1316] border transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] shadow-2xl overflow-hidden ${
+      className={`group flex flex-col w-[clamp(272px,84vw,420px)] lg:w-[clamp(360px,33vw,480px)] shrink-0 rounded-xl bg-[#0a1316] border transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] shadow-2xl overflow-hidden ${
         proj.isHighlighted
           ? 'border-[#00ff9d]/45 hover:border-[#00ff9d] shadow-[0_0_30px_rgba(0,255,157,0.12)]'
           : 'border-slate-800 hover:border-[#00ff9d]/70'
@@ -210,7 +210,7 @@ const Projects = () => {
             <span className="font-mono text-xs uppercase tracking-widest text-[#00ff9d] block mb-2">
               $ {headingCommand}
             </span>
-            <h2 className="font-display text-5xl sm:text-7xl lg:text-8xl text-slate-100">
+            <h2 className="font-display text-fluid-section text-slate-100">
               SYSTEMS <span className="text-[#00ff9d]">SHIPPED</span>
             </h2>
           </div>

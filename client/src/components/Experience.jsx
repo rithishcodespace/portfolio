@@ -10,7 +10,7 @@ const Experience = () => {
   return (
     <section
       id="exp"
-      className="relative z-10 py-24 sm:py-36 px-4 sm:px-8 lg:px-12 max-w-[1440px] mx-auto"
+      className="relative z-10 section-pad px-4 sm:px-8 lg:px-12 max-w-[1440px] mx-auto"
     >
       {/* Lenis.dev 12-col Sticky Left + Scrolling Right Editorial */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
@@ -19,7 +19,7 @@ const Experience = () => {
           <span className="font-mono text-xs uppercase tracking-widest text-[#00ff9d] block">
             $ {headingCommand}
           </span>
-          <h2 className="font-display text-5xl sm:text-6xl xl:text-7xl text-slate-100 leading-[0.9]">
+          <h2 className="font-display text-fluid-section text-slate-100 leading-[0.9]">
             WORK <span className="text-[#00ff9d]">EXPERIENCE</span>
           </h2>
           <div className="pt-4 border-t border-[#00ff9d]/20 space-y-1.5">

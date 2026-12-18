@@ -38,23 +38,23 @@ const About = () => {
   return (
     <section
       id="about"
-      className="relative z-10 py-24 sm:py-36 px-4 sm:px-8 lg:px-12 max-w-[1440px] mx-auto"
+      className="relative z-10 section-pad px-4 sm:px-8 lg:px-12 max-w-[1440px] mx-auto"
     >
       {/* Lenis.dev Section 2: 12-Column Sticky Left + Scrolling Right Editorial */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
         {/* LEFT COLUMN (Sticky): Editorial Title + Interactive AI LLM Terminal */}
-        <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
+        <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-5">
           <div>
             <span className="font-mono text-xs uppercase tracking-widest text-[#00ff9d] block mb-2">
               $ cat /profile/summary.md
             </span>
-            <h2 className="font-display text-5xl sm:text-6xl xl:text-7xl text-slate-100 leading-none">
+            <h2 className="font-display text-fluid-section text-slate-100 leading-none">
               WHO IS <span className="text-[#00ff9d]">RITHISH?</span>
             </h2>
           </div>
 
           {/* Interactive AI LLM Terminal (3D Flip to human.txt) */}
-          <div className="perspective-1000 h-[500px] sm:h-[540px] w-full group">
+          <div className="perspective-1000 h-[clamp(400px,58svh,540px)] w-full group">
             <div
               className={`w-full h-full relative transform-style-3d transition-transform duration-700 ease-in-out ${
                 isLeftFlipped ? 'rotate-y-180' : ''

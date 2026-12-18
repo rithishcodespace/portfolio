@@ -213,7 +213,7 @@ const Skills = () => {
             <span className="font-mono text-xs uppercase tracking-widest text-[#00ff9d] block mb-2">
               $ {headingCommand}
             </span>
-            <h2 className="font-display text-6xl xl:text-7xl text-slate-100">
+            <h2 className="font-display text-fluid-section text-slate-100">
               STACK THAT
               <br />
               <span className="text-[#00ff9d]">DELIVERS</span>
@@ -224,7 +224,7 @@ const Skills = () => {
           </aside>
 
           <div
-            className="relative w-full h-full [--card:220px] xl:[--card:250px] 2xl:[--card:270px]"
+            className="relative w-full h-full [--card:clamp(180px,min(21vw,28svh),275px)]"
             style={{ '--count': categories.length }}
           >
             {categories.map((cat, idx) => {

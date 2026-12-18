@@ -18,7 +18,7 @@ const Achievements = () => {
   return (
     <section
       id="achievements"
-      className="relative z-10 py-24 sm:py-36 px-4 sm:px-8 lg:px-12 max-w-[1440px] mx-auto"
+      className="relative z-10 section-pad px-4 sm:px-8 lg:px-12 max-w-[1440px] mx-auto"
     >
       {/* Lenis.dev Sticky Left + Scrolling Achievement Showcase */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
@@ -27,7 +27,7 @@ const Achievements = () => {
           <span className="font-mono text-xs uppercase tracking-widest text-[#00ff9d] block">
             $ {headingCommand}
           </span>
-          <h2 className="font-display text-5xl sm:text-6xl xl:text-7xl text-slate-100 leading-[0.9]">
+          <h2 className="font-display text-fluid-section text-slate-100 leading-[0.9]">
             RECOGNITION &amp; <span className="text-[#00ff9d]">MILESTONES</span>
           </h2>
           <p className="font-mono text-xs sm:text-sm text-slate-400 leading-relaxed max-w-md pt-2">
