@@ -277,9 +277,6 @@ const Skills = () => {
 
                   {/* Foreground Bottom Title + Pills */}
                   <div className="relative z-10">
-                    <span className="font-mono text-[10px] text-[#00e5ff] uppercase tracking-widest block mb-0.5">
-                      {cat.fileName}
-                    </span>
                     <h3 className="font-mono text-base xl:text-lg font-extrabold text-white group-hover:text-[#00ff9d] transition-colors mb-2 truncate">
                       {cat.title}
                     </h3>

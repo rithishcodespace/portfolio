@@ -470,6 +470,28 @@ export const portfolioData = {
         repoUrl: 'https://github.com/rithishcodespace/PatentIQ',
         isHighlighted: false,
       },
+
+      {
+        fileName: 'donkey-kong-game',
+        title: 'Donkey Kong Platformer',
+        period: '2026',
+        icon: 'code',
+        color: 'emerald',
+
+        bullets: [
+          'Built a fast-paced 2D jungle platformer inspired by classic Donkey Kong gameplay using HTML5 Canvas and modular OOP JavaScript classes.',
+          'Implemented custom 2D physics, tilemap collision detection, enemy AI patrols, collectible gems, and timed power-ups (Magnet & Sneakers).',
+          'Engineered multi-level progression with live HUD telemetry (Score, Level, Lives, Power-up timers) and real-time audio controls (Music, SFX, Pause).',
+        ],
+
+        techStack:
+          'JavaScript, HTML5 Canvas, CSS3, OOP, Game Physics, Web Audio',
+
+        image: '/images/donkey_kong_game.png',
+        liveUrl: 'https://pugazhezhilan.github.io/donkey_kong_game/',
+        repoUrl: 'https://github.com/Pugazhezhilan/donkey_kong_game',
+        isHighlighted: false,
+      },
     ],
   },
 
