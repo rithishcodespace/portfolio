@@ -14,7 +14,7 @@
 
   <!-- LEFT PANEL: Unprotected Race Condition -->
   <rect x="56" y="132" width="524" height="562" rx="12" fill="#11161d" stroke="#7f1d1d" stroke-width="1.5" />
-  <rect x="76" y="154" width="208" height="28" rx="6" fill="#450a0a" stroke="#dc2626" stroke-width="1" />
+  <rect x="76" y="154" width="246" height="28" rx="6" fill="#450a0a" stroke="#dc2626" stroke-width="1" />
   <text x="92" y="172" fill="#fca5a5" font-family="monospace" font-size="12" font-weight="700">WITHOUT LOCK: RACE CONDITION</text>
 
   <!-- Lifelines Left -->
@@ -51,7 +51,7 @@
 
   <!-- RIGHT PANEL: Adaptive Distributed Lock + Atomic Fast Path -->
   <rect x="620" y="132" width="524" height="562" rx="12" fill="#11161d" stroke="#166534" stroke-width="1.5" />
-  <rect x="640" y="154" width="278" height="28" rx="6" fill="#052e16" stroke="#22c55e" stroke-width="1" />
+  <rect x="640" y="154" width="310" height="28" rx="6" fill="#052e16" stroke="#22c55e" stroke-width="1" />
   <text x="656" y="172" fill="#86efac" font-family="monospace" font-size="12" font-weight="700">ADAPTIVE ENGINE: ATOMIC LOCK + LUA</text>
 
   <!-- Lifelines Right -->
