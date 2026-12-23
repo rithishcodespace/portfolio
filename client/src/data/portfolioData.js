@@ -339,6 +339,28 @@ export const portfolioData = {
       },
 
       {
+        fileName: 'adaptive-reservation-engine',
+        title: 'Adaptive Reservation Engine',
+        period: '2026',
+        icon: 'database',
+        color: 'sky',
+
+        bullets: [
+          'Architected a backend-heavy distributed flash-sales and multi-tenant reservation engine with adaptive consistency control.',
+          'Designed an API Gateway and modular microservices architecture separating ingress, user/tenant RBAC, and reservation source-of-truth workflows.',
+          'Engineered a Redis fast-path layer paired with Apache Kafka event streaming and PostgreSQL persistence for high-throughput contention handling.',
+          'Implemented multi-tenant isolation, invite-first onboarding, super-admin/tenant-admin role guards, and Dockerized local infrastructure.',
+        ],
+
+        techStack:
+          'Node.js, Express, PostgreSQL, Redis, Apache Kafka, Docker, API Gateway, Microservices',
+
+        image: '/images/adaptive_reservation_engine.svg',
+        repoUrl: 'https://github.com/rithishcodespace/Adaptive_Distributed_Reservation_Engine',
+        isHighlighted: true,
+      },
+
+      {
         fileName: 'humming-tone',
         title: 'Humming Tone',
         period: '2026',

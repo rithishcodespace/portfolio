@@ -193,6 +193,26 @@
       "repository": "https://github.com/rithishcodespace/AskDB"
     },
     {
+      "name": "Adaptive Distributed Reservation Engine",
+      "year": "2026",
+      "description": "Backend-heavy flash sales and multi-tenant reservation engine featuring adaptive consistency control, API Gateway, Redis fast path, Kafka event streaming, and PostgreSQL persistence.",
+      "tech_stack": [
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "Redis",
+        "Apache Kafka",
+        "Docker",
+        "Microservices"
+      ],
+      "highlights": [
+        "API Gateway and modular microservices architecture with reservation service as source of truth.",
+        "Redis fast-path concurrency control paired with Kafka event-driven workflows and PostgreSQL.",
+        "Multi-tenant RBAC with super-admin/tenant-admin isolation and invite-first onboarding."
+      ],
+      "repository": "https://github.com/rithishcodespace/Adaptive_Distributed_Reservation_Engine"
+    },
+    {
       "name": "Humming Tone",
       "year": "2026",
       "description": "Production-ready e-commerce platform for a freelance client featuring secure authentication, RBAC, admin management dashboard, secure payments, and order workflows.",
