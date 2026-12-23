@@ -356,7 +356,7 @@ export const portfolioData = {
           'Node.js, Express, PostgreSQL, Redis, Apache Kafka, Docker, API Gateway, Microservices',
 
         image: '/images/adaptive_reservation_engine.svg',
-        repoUrl: 'https://github.com/rithishcodespace/Adaptive_Distributed_Reservation_Engine',
+        repoUrl: 'https://github.com/rithishcodespace/flash-sales-engine',
         isHighlighted: true,
       },
 

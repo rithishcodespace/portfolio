@@ -210,7 +210,7 @@
         "Redis fast-path concurrency control paired with Kafka event-driven workflows and PostgreSQL.",
         "Multi-tenant RBAC with super-admin/tenant-admin isolation and invite-first onboarding."
       ],
-      "repository": "https://github.com/rithishcodespace/Adaptive_Distributed_Reservation_Engine"
+      "repository": "https://github.com/rithishcodespace/flash-sales-engine"
     },
     {
       "name": "Humming Tone",
